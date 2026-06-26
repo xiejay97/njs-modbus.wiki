@@ -2,7 +2,7 @@
 
 > `const` **NJS\_MODBUS\_VERSION**: `string` = `localVersion`
 
-Defined in: [src/index.ts:92](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/index.ts#L92)
+Defined in: [src/index.ts:92](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/index.ts#L92)
 
 Runtime version string of the installed `njs-modbus` package.
 

@@ -2,7 +2,7 @@
 
 > **WhitelistEntry** = `string` | ((`address`) => `boolean`)
 
-Defined in: [src/utils/ip-whitelist.ts:25](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/utils/ip-whitelist.ts#L25)
+Defined in: [src/utils/ip-whitelist.ts:25](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/utils/ip-whitelist.ts#L25)
 
 A single whitelist entry: an exact IP string, an IPv4 CIDR string, or a
 custom predicate.

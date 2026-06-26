@@ -1,6 +1,6 @@
 # Abstract Class: AbstractPipelineLayer
 
-Defined in: [src/plugins/abstract-pipeline-layer.ts:41](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/abstract-pipeline-layer.ts#L41)
+Defined in: [src/plugins/abstract-pipeline-layer.ts:41](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/plugins/abstract-pipeline-layer.ts#L41)
 
 Abstract pipeline layer that owns a single connection / stream.
 
@@ -48,7 +48,7 @@ Defined in: node\_modules/.pnpm/@types+node@18.19.130/node\_modules/@types/node/
 
 > `abstract` `readonly` **state**: [`PipelineLayerState`](Enumeration.PipelineLayerState)
 
-Defined in: [src/plugins/abstract-pipeline-layer.ts:43](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/abstract-pipeline-layer.ts#L43)
+Defined in: [src/plugins/abstract-pipeline-layer.ts:43](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/plugins/abstract-pipeline-layer.ts#L43)
 
 Current lifecycle state of the pipeline.
 
@@ -190,7 +190,7 @@ v0.1.26
 
 > `abstract` **destroy**(`cb?`): `void`
 
-Defined in: [src/plugins/abstract-pipeline-layer.ts:60](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/abstract-pipeline-layer.ts#L60)
+Defined in: [src/plugins/abstract-pipeline-layer.ts:60](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/plugins/abstract-pipeline-layer.ts#L60)
 
 Tear down the pipeline.
 
@@ -945,7 +945,7 @@ v0.3.5
 
 > `abstract` **write**(`data`, `cb?`): `void`
 
-Defined in: [src/plugins/abstract-pipeline-layer.ts:52](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/abstract-pipeline-layer.ts#L52)
+Defined in: [src/plugins/abstract-pipeline-layer.ts:52](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/plugins/abstract-pipeline-layer.ts#L52)
 
 Write a raw frame to the transport.
 
