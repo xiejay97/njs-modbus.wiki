@@ -1,6 +1,6 @@
 # Class: TcpServerPhysicalLayer
 
-Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:34](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tcp/tcp-server-physical-layer.ts#L34)
+Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:34](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tcp/tcp-server-physical-layer.ts#L34)
 
 TCP server physical layer.
 
@@ -17,7 +17,7 @@ incoming connection.
 
 > **new TcpServerPhysicalLayer**(`options?`, `security?`): `TcpServerPhysicalLayer`
 
-Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:65](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tcp/tcp-server-physical-layer.ts#L65)
+Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:65](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tcp/tcp-server-physical-layer.ts#L65)
 
 #### Parameters
 
@@ -107,7 +107,7 @@ regular `'error'` listener is installed.
 
 > **get** **server**(): `Server` | `null`
 
-Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:57](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tcp/tcp-server-physical-layer.ts#L57)
+Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:57](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tcp/tcp-server-physical-layer.ts#L57)
 
 Underlying `Server` instance when listening, otherwise `null`.
 
@@ -123,7 +123,7 @@ Underlying `Server` instance when listening, otherwise `null`.
 
 > **get** **state**(): [`PhysicalLayerState`](Enumeration.PhysicalLayerState)
 
-Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:52](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tcp/tcp-server-physical-layer.ts#L52)
+Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:52](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tcp/tcp-server-physical-layer.ts#L52)
 
 Current lifecycle state of this physical layer.
 
@@ -217,7 +217,7 @@ v0.1.26
 
 > **close**(`cb?`): `void`
 
-Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:224](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tcp/tcp-server-physical-layer.ts#L224)
+Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:224](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tcp/tcp-server-physical-layer.ts#L224)
 
 Close the server and destroy any active connection pipelines.
 
@@ -633,7 +633,7 @@ v0.3.0
 
 > **open**(`options`, `cb?`): `void`
 
-Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:92](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tcp/tcp-server-physical-layer.ts#L92)
+Defined in: [src/plugins/tcp/tcp-server-physical-layer.ts:92](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tcp/tcp-server-physical-layer.ts#L92)
 
 Start listening for incoming Modbus TCP connections.
 

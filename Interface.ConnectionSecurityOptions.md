@@ -1,6 +1,6 @@
 # Interface: ConnectionSecurityOptions
 
-Defined in: [src/plugins/connection-security-options.ts:26](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/connection-security-options.ts#L26)
+Defined in: [src/plugins/connection-security-options.ts:26](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/connection-security-options.ts#L26)
 
 Shared security and resource-limit options for TCP and UDP server physical
 layers.
@@ -15,7 +15,7 @@ connections.
 
 > `optional` **idleTimeout?**: `number`
 
-Defined in: [src/plugins/connection-security-options.ts:57](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/connection-security-options.ts#L57)
+Defined in: [src/plugins/connection-security-options.ts:57](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/connection-security-options.ts#L57)
 
 Inactivity timeout before a connection or peer pipeline is automatically
 destroyed (unit: ms).
@@ -29,7 +29,7 @@ disables the timer.
 
 > `optional` **maxConnections?**: `number`
 
-Defined in: [src/plugins/connection-security-options.ts:40](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/connection-security-options.ts#L40)
+Defined in: [src/plugins/connection-security-options.ts:40](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/connection-security-options.ts#L40)
 
 Maximum number of concurrent connections (TCP) or peers (UDP).
 
@@ -41,7 +41,7 @@ If omitted, no limit is enforced. `0` is treated as "no limit".
 
 > `optional` **maxConnectionsPerIp?**: `number`
 
-Defined in: [src/plugins/connection-security-options.ts:48](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/connection-security-options.ts#L48)
+Defined in: [src/plugins/connection-security-options.ts:48](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/connection-security-options.ts#L48)
 
 Maximum number of concurrent connections (TCP) or peers (UDP) allowed from
 a single remote IP address.
@@ -54,7 +54,7 @@ If omitted, no limit is enforced. `0` is treated as "no limit".
 
 > `optional` **whitelist?**: [`WhitelistEntry`](TypeAlias.WhitelistEntry)\[]
 
-Defined in: [src/plugins/connection-security-options.ts:33](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/connection-security-options.ts#L33)
+Defined in: [src/plugins/connection-security-options.ts:33](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/connection-security-options.ts#L33)
 
 Allowed remote addresses. Each entry is either an exact IP string, an IPv4
 CIDR string, or a predicate that receives the canonicalized address.
