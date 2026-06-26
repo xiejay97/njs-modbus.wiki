@@ -1,6 +1,6 @@
 # Class: TcpProtocolLayer
 
-Defined in: [src/layers/protocol/tcp-protocol-layer.ts:33](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/tcp-protocol-layer.ts#L33)
+Defined in: [src/layers/protocol/tcp-protocol-layer.ts:33](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/tcp-protocol-layer.ts#L33)
 
 Modbus TCP/IP protocol framing layer.
 
@@ -19,7 +19,7 @@ buffer.
 
 > **new TcpProtocolLayer**(`role`): `TcpProtocolLayer`
 
-Defined in: [src/layers/protocol/tcp-protocol-layer.ts:47](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/tcp-protocol-layer.ts#L47)
+Defined in: [src/layers/protocol/tcp-protocol-layer.ts:47](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/tcp-protocol-layer.ts#L47)
 
 #### Parameters
 
@@ -46,7 +46,7 @@ A new TcpProtocolLayer instance.
 
 > **customFunctionCodes**: ([`CustomFunctionCode`](Interface.CustomFunctionCode) | `undefined`)\[]
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:59](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/abstract-protocol-layer.ts#L59)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:59](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/abstract-protocol-layer.ts#L59)
 
 Registry of custom function codes for variable-length frame prediction.
 
@@ -64,7 +64,7 @@ expect before declaring a frame complete.
 
 > `optional` **onFrame?**: (`lazy`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:48](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/abstract-protocol-layer.ts#L48)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:48](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/abstract-protocol-layer.ts#L48)
 
 Callback invoked when a complete, valid frame is decoded.
 
@@ -88,7 +88,7 @@ Callback invoked when a complete, valid frame is decoded.
 
 > `optional` **onFrameError?**: (`lazy`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:50](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/abstract-protocol-layer.ts#L50)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:50](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/abstract-protocol-layer.ts#L50)
 
 Callback invoked when a malformed or incomplete frame is discarded.
 
@@ -112,7 +112,7 @@ Callback invoked when a malformed or incomplete frame is discarded.
 
 > `readonly` **PROTOCOL**: `"TCP"`
 
-Defined in: [src/layers/protocol/tcp-protocol-layer.ts:35](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/tcp-protocol-layer.ts#L35)
+Defined in: [src/layers/protocol/tcp-protocol-layer.ts:35](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/tcp-protocol-layer.ts#L35)
 
 Always `'TCP'` for this implementation.
 
@@ -126,7 +126,7 @@ Always `'TCP'` for this implementation.
 
 > `readonly` **ROLE**: `"MASTER"` | `"SLAVE"`
 
-Defined in: [src/layers/protocol/tcp-protocol-layer.ts:37](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/tcp-protocol-layer.ts#L37)
+Defined in: [src/layers/protocol/tcp-protocol-layer.ts:37](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/tcp-protocol-layer.ts#L37)
 
 Role of the owning stack — `'MASTER'` or `'SLAVE'`.
 
@@ -140,7 +140,7 @@ Role of the owning stack — `'MASTER'` or `'SLAVE'`.
 
 > **addCustomFunctionCode**(`cfc`): `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:68](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/abstract-protocol-layer.ts#L68)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:68](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/abstract-protocol-layer.ts#L68)
 
 Register a custom function code for framing-level length prediction.
 
@@ -172,7 +172,7 @@ When `cfc.fc` is not an integer in `0..255`.
 
 > **decode**(`data`): `void`
 
-Defined in: [src/layers/protocol/tcp-protocol-layer.ts:69](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/tcp-protocol-layer.ts#L69)
+Defined in: [src/layers/protocol/tcp-protocol-layer.ts:69](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/tcp-protocol-layer.ts#L69)
 
 Decode incoming TCP bytes into ADU `frame` events.
 
@@ -204,7 +204,7 @@ Hot Path: Strictly Inline. Do not refactor into sub-routines.
 
 > **encode**(`unit`, `fc`, `data`, `transaction`): `Buffer`
 
-Defined in: [src/layers/protocol/tcp-protocol-layer.ts:265](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/tcp-protocol-layer.ts#L265)
+Defined in: [src/layers/protocol/tcp-protocol-layer.ts:265](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/tcp-protocol-layer.ts#L265)
 
 Encode a unit/FC/payload tuple into a complete Modbus TCP frame.
 
@@ -258,7 +258,7 @@ Hot Path: Strictly Inline. Do not refactor into sub-routines.
 
 > **flush**(): `void`
 
-Defined in: [src/layers/protocol/tcp-protocol-layer.ts:58](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/tcp-protocol-layer.ts#L58)
+Defined in: [src/layers/protocol/tcp-protocol-layer.ts:58](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/tcp-protocol-layer.ts#L58)
 
 Reset the framing FSM — drop residual bytes.
 
@@ -278,7 +278,7 @@ Reset the framing FSM — drop residual bytes.
 
 > **removeCustomFunctionCode**(`fc`): `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:83](https://github.com/xiejay97/njs-modbus/blob/5e1569bfc4c73e27890fa18a7b848a35c1ae7bde/src/layers/protocol/abstract-protocol-layer.ts#L83)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:83](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/abstract-protocol-layer.ts#L83)
 
 Remove a previously registered custom function code.
 
