@@ -1,6 +1,6 @@
 # Interface: AccessAuthorizer
 
-Defined in: [src/types.ts:230](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/types.ts#L230)
+Defined in: [src/types.ts:230](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/types.ts#L230)
 
 Optional access-control policy evaluated by the master before a request
 enters the queue and by the slave before a request is dispatched to a
@@ -45,7 +45,7 @@ Omit a hook to disable that gate.
 
 > `optional` **checkAddress?**: (`unit`, `table`, `addressRange`) => `boolean` | [`ErrorCode`](Enumeration.ErrorCode) | `Promise`\<boolean | ErrorCode>
 
-Defined in: [src/types.ts:250](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/types.ts#L250)
+Defined in: [src/types.ts:250](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/types.ts#L250)
 
 Authorize the address range touched by the request.
 
@@ -84,7 +84,7 @@ Inclusive zero-based `[startAddress, endAddress]` pair.
 
 > `optional` **checkRuntime?**: (`unit`, `fc`, `data`) => `boolean` | [`ErrorCode`](Enumeration.ErrorCode) | `Promise`\<boolean | ErrorCode>
 
-Defined in: [src/types.ts:267](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/types.ts#L267)
+Defined in: [src/types.ts:267](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/types.ts#L267)
 
 Last-chance runtime authorization evaluated immediately before wire I/O.
 
@@ -123,7 +123,7 @@ PDU payload bytes (length 0..253).
 
 > `optional` **checkUnit?**: (`unit`) => `boolean` | [`ErrorCode`](Enumeration.ErrorCode) | `Promise`\<boolean | ErrorCode>
 
-Defined in: [src/types.ts:237](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/types.ts#L237)
+Defined in: [src/types.ts:237](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/types.ts#L237)
 
 Authorize the target unit / slave address.
 

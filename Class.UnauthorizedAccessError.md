@@ -1,6 +1,6 @@
 # Class: UnauthorizedAccessError
 
-Defined in: [src/vars.ts:153](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/vars.ts#L153)
+Defined in: [src/vars.ts:153](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/vars.ts#L153)
 
 Error thrown when an access-control hook denies a request.
 
@@ -17,7 +17,7 @@ distinguish access denials from transport or protocol failures.
 
 > **new UnauthorizedAccessError**(`message?`): `UnauthorizedAccessError`
 
-Defined in: [src/vars.ts:157](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/vars.ts#L157)
+Defined in: [src/vars.ts:157](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/vars.ts#L157)
 
 #### Parameters
 

@@ -1,6 +1,6 @@
 # Interface: RtuProtocolLayerOptions
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:84](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/rtu-protocol-layer.ts#L84)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:84](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/layers/protocol/rtu-protocol-layer.ts#L84)
 
 User-facing RTU protocol options (supports both bit and ms units).
 
@@ -10,7 +10,7 @@ User-facing RTU protocol options (supports both bit and ms units).
 
 > `optional` **baudRate?**: `number`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:89](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/rtu-protocol-layer.ts#L89)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:89](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/layers/protocol/rtu-protocol-layer.ts#L89)
 
 Serial baud rate, in bits per second.
 Required when using `{ unit: 'bit', value: N }` timing values; ignored otherwise.
@@ -21,7 +21,7 @@ Required when using `{ unit: 'bit', value: N }` timing values; ignored otherwise
 
 > `optional` **interCharTimeout?**: `RtuTimingValue`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:113](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/rtu-protocol-layer.ts#L113)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:113](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/layers/protocol/rtu-protocol-layer.ts#L113)
 
 Inter-character timeout (Modbus RTU t1.5). Opt-in; **disabled** by default.
 
@@ -38,7 +38,7 @@ regardless of the bit value.
 
 > `optional` **intervalBetweenFrames?**: `RtuTimingValue`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:102](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/rtu-protocol-layer.ts#L102)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:102](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/layers/protocol/rtu-protocol-layer.ts#L102)
 
 Inter-frame silence (Modbus RTU t3.5).
 
@@ -57,7 +57,7 @@ regardless of the bit value.
 
 > `optional` **strictTiming?**: `boolean`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:120](https://github.com/xiejay97/njs-modbus/blob/28878dac452704bbb9ad79cb9c9fac88513cdcf0/src/layers/protocol/rtu-protocol-layer.ts#L120)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:120](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/layers/protocol/rtu-protocol-layer.ts#L120)
 
 Enforces strict Modbus RTU timing. When true, any frame containing a t1.5
 inter-character timeout event will be discarded immediately, even if the
