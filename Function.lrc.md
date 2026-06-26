@@ -2,7 +2,7 @@
 
 > **lrc**(`data`, `start`, `end`): `number`
 
-Defined in: [src/utils/lrc.ts:33](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/utils/lrc.ts#L33)
+Defined in: [src/utils/lrc.ts:33](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/utils/lrc.ts#L33)
 
 Compute Modbus ASCII LRC (Longitudinal Redundancy Check, V1.1b3 §2.5.2.2).
 

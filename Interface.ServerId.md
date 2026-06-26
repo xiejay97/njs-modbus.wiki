@@ -1,6 +1,6 @@
 # Interface: ServerId
 
-Defined in: [src/types.ts:66](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/types.ts#L66)
+Defined in: [src/types.ts:66](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/types.ts#L66)
 
 Slave-side configuration block used to answer FC 17 (`REPORT_SERVER_ID`).
 
@@ -13,7 +13,7 @@ Bytes are emitted in the order: `serverId` array → `runIndicatorStatus`
 
 > `optional` **additionalData?**: `Buffer`<`ArrayBufferLike`>
 
-Defined in: [src/types.ts:80](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/types.ts#L80)
+Defined in: [src/types.ts:80](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/types.ts#L80)
 
 Additional data bytes. Using Buffer avoids intermediate array conversions.
 
@@ -23,7 +23,7 @@ Additional data bytes. Using Buffer avoids intermediate array conversions.
 
 > `optional` **runIndicatorStatus?**: `boolean`
 
-Defined in: [src/types.ts:75](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/types.ts#L75)
+Defined in: [src/types.ts:75](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/types.ts#L75)
 
 Run-indicator status; encoded as 0xFF (ON) or 0x00 (OFF) on the wire.
 
@@ -33,6 +33,6 @@ Run-indicator status; encoded as 0xFF (ON) or 0x00 (OFF) on the wire.
 
 > `optional` **serverId?**: `Uint8Array`<`ArrayBufferLike`>
 
-Defined in: [src/types.ts:70](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/types.ts#L70)
+Defined in: [src/types.ts:70](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/types.ts#L70)
 
 Server ID as a byte array (e.g. single-byte IDs use `[id]`).

@@ -2,6 +2,6 @@
 
 > **TlsConnectionSecurityOptions** = [`ConnectionSecurityOptions`](Interface.ConnectionSecurityOptions)
 
-Defined in: [src/plugins/connection-security-options.ts:73](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/plugins/connection-security-options.ts#L73)
+Defined in: [src/plugins/connection-security-options.ts:73](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/plugins/connection-security-options.ts#L73)
 
 Security and resource-limit options for [TlsServerPhysicalLayer](Class.TlsServerPhysicalLayer).

@@ -1,6 +1,6 @@
 # Interface: AbstractPipelineAdapterEvents
 
-Defined in: [src/layers/abstract-pipeline-adapter.ts:19](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/layers/abstract-pipeline-adapter.ts#L19)
+Defined in: [src/layers/abstract-pipeline-adapter.ts:19](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/layers/abstract-pipeline-adapter.ts#L19)
 
 Events emitted by an [AbstractPipelineAdapter](Interface.AbstractPipelineAdapter).
 
@@ -10,6 +10,6 @@ Events emitted by an [AbstractPipelineAdapter](Interface.AbstractPipelineAdapter
 
 > **data**: \[`Buffer`<`ArrayBufferLike`>]
 
-Defined in: [src/layers/abstract-pipeline-adapter.ts:21](https://github.com/xiejay97/njs-modbus/blob/6277040388c5b51bc1b8ef193d60acf51f754e9d/src/layers/abstract-pipeline-adapter.ts#L21)
+Defined in: [src/layers/abstract-pipeline-adapter.ts:21](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/layers/abstract-pipeline-adapter.ts#L21)
 
 Raw bytes received from the transport, passed to protocol layers.
