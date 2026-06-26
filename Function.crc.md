@@ -2,7 +2,7 @@
 
 > **crc**(`data`, `start`, `end`): `number`
 
-Defined in: [src/utils/crc.ts:62](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/utils/crc.ts#L62)
+Defined in: [src/utils/crc.ts:62](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/utils/crc.ts#L62)
 
 Compute CRC-16 (Modbus) over a single contiguous byte range.
 

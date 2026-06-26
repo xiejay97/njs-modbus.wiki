@@ -1,6 +1,6 @@
 # Abstract Class: AbstractPhysicalLayer
 
-Defined in: [src/plugins/abstract-physical-layer.ts:55](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/abstract-physical-layer.ts#L55)
+Defined in: [src/plugins/abstract-physical-layer.ts:55](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/abstract-physical-layer.ts#L55)
 
 Abstract physical layer that manages the lifecycle of a transport endpoint.
 
@@ -49,7 +49,7 @@ Defined in: node\_modules/.pnpm/@types+node@18.19.130/node\_modules/@types/node/
 
 > `abstract` `readonly` **state**: [`PhysicalLayerState`](Enumeration.PhysicalLayerState)
 
-Defined in: [src/plugins/abstract-physical-layer.ts:57](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/abstract-physical-layer.ts#L57)
+Defined in: [src/plugins/abstract-physical-layer.ts:57](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/abstract-physical-layer.ts#L57)
 
 Current lifecycle state of the physical layer.
 
@@ -191,7 +191,7 @@ v0.1.26
 
 > `abstract` **close**(`cb?`): `void`
 
-Defined in: [src/plugins/abstract-physical-layer.ts:73](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/abstract-physical-layer.ts#L73)
+Defined in: [src/plugins/abstract-physical-layer.ts:73](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/abstract-physical-layer.ts#L73)
 
 Close the transport endpoint.
 
@@ -603,7 +603,7 @@ v0.3.0
 
 > `abstract` **open**(...`args`): `void`
 
-Defined in: [src/plugins/abstract-physical-layer.ts:65](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/abstract-physical-layer.ts#L65)
+Defined in: [src/plugins/abstract-physical-layer.ts:65](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/abstract-physical-layer.ts#L65)
 
 Open the transport endpoint.
 

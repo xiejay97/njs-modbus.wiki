@@ -1,6 +1,6 @@
 # Class: SerialPipelineLayer
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:73](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/serial/serial-physical-layer.ts#L73)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:73](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/serial/serial-physical-layer.ts#L73)
 
 Serial pipeline layer backed by a `node-serialport` `SerialPort`.
 
@@ -17,7 +17,7 @@ flight at a time, matching the half-duplex expectations of Modbus RTU/ASCII.
 
 > **new SerialPipelineLayer**(`physicalLayer`, `serialport`): `SerialPipelineLayer`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:104](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/serial/serial-physical-layer.ts#L104)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:104](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/serial/serial-physical-layer.ts#L104)
 
 #### Parameters
 
@@ -107,7 +107,7 @@ regular `'error'` listener is installed.
 
 > **get** **physicalLayer**(): [`AbstractPhysicalLayer`](Class.AbstractPhysicalLayer)
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:91](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/serial/serial-physical-layer.ts#L91)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:91](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/serial/serial-physical-layer.ts#L91)
 
 Parent physical layer that created this pipeline.
 
@@ -123,7 +123,7 @@ Parent physical layer that created this pipeline.
 
 > **get** **serialport**(): `SerialPort`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:96](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/serial/serial-physical-layer.ts#L96)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:96](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/serial/serial-physical-layer.ts#L96)
 
 Underlying `SerialPort` instance.
 
@@ -139,7 +139,7 @@ Underlying `SerialPort` instance.
 
 > **get** **state**(): [`PipelineLayerState`](Enumeration.PipelineLayerState)
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:86](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/serial/serial-physical-layer.ts#L86)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:86](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/serial/serial-physical-layer.ts#L86)
 
 Current lifecycle state of this pipeline.
 
@@ -233,7 +233,7 @@ v0.1.26
 
 > **destroy**(`cb?`): `void`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:228](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/serial/serial-physical-layer.ts#L228)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:228](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/serial/serial-physical-layer.ts#L228)
 
 Close the underlying serial port and tear down the pipeline.
 
@@ -992,7 +992,7 @@ v0.3.5
 
 > **write**(`data`, `cb?`): `void`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:160](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/serial/serial-physical-layer.ts#L160)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:160](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/serial/serial-physical-layer.ts#L160)
 
 Write a frame to the serial port.
 

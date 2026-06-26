@@ -1,6 +1,6 @@
 # Class: TlsPipelineLayer
 
-Defined in: [src/plugins/tls/tls-pipeline-layer.ts:29](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/tls/tls-pipeline-layer.ts#L29)
+Defined in: [src/plugins/tls/tls-pipeline-layer.ts:29](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tls/tls-pipeline-layer.ts#L29)
 
 TLS pipeline layer backed by a `node:tls` `TLSSocket`.
 
@@ -18,7 +18,7 @@ specified milliseconds with no received data.
 
 > **new TlsPipelineLayer**(`physicalLayer`, `socket`, `idleTimeout?`): `TlsPipelineLayer`
 
-Defined in: [src/plugins/tls/tls-pipeline-layer.ts:59](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/tls/tls-pipeline-layer.ts#L59)
+Defined in: [src/plugins/tls/tls-pipeline-layer.ts:59](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tls/tls-pipeline-layer.ts#L59)
 
 #### Parameters
 
@@ -115,7 +115,7 @@ regular `'error'` listener is installed.
 
 > **get** **physicalLayer**(): [`AbstractPhysicalLayer`](Class.AbstractPhysicalLayer)
 
-Defined in: [src/plugins/tls/tls-pipeline-layer.ts:44](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/tls/tls-pipeline-layer.ts#L44)
+Defined in: [src/plugins/tls/tls-pipeline-layer.ts:44](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tls/tls-pipeline-layer.ts#L44)
 
 Parent physical layer that created this pipeline.
 
@@ -131,7 +131,7 @@ Parent physical layer that created this pipeline.
 
 > **get** **socket**(): `TLSSocket`
 
-Defined in: [src/plugins/tls/tls-pipeline-layer.ts:49](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/tls/tls-pipeline-layer.ts#L49)
+Defined in: [src/plugins/tls/tls-pipeline-layer.ts:49](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tls/tls-pipeline-layer.ts#L49)
 
 Underlying `TLSSocket` instance.
 
@@ -147,7 +147,7 @@ Underlying `TLSSocket` instance.
 
 > **get** **state**(): [`PipelineLayerState`](Enumeration.PipelineLayerState)
 
-Defined in: [src/plugins/tls/tls-pipeline-layer.ts:39](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/tls/tls-pipeline-layer.ts#L39)
+Defined in: [src/plugins/tls/tls-pipeline-layer.ts:39](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tls/tls-pipeline-layer.ts#L39)
 
 Current lifecycle state of this pipeline.
 
@@ -241,7 +241,7 @@ v0.1.26
 
 > **destroy**(`cb?`): `void`
 
-Defined in: [src/plugins/tls/tls-pipeline-layer.ts:151](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/tls/tls-pipeline-layer.ts#L151)
+Defined in: [src/plugins/tls/tls-pipeline-layer.ts:151](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tls/tls-pipeline-layer.ts#L151)
 
 Destroy the underlying TLS socket and tear down the pipeline.
 
@@ -1000,7 +1000,7 @@ v0.3.5
 
 > **write**(`data`, `cb?`): `void`
 
-Defined in: [src/plugins/tls/tls-pipeline-layer.ts:130](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/plugins/tls/tls-pipeline-layer.ts#L130)
+Defined in: [src/plugins/tls/tls-pipeline-layer.ts:130](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/plugins/tls/tls-pipeline-layer.ts#L130)
 
 Write a frame to the TLS socket.
 

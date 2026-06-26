@@ -2,7 +2,7 @@
 
 > **getCodeByError**(`err`): [`ErrorCode`](Enumeration.ErrorCode)
 
-Defined in: [src/error-code.ts:103](https://github.com/xiejay97/njs-modbus/blob/7dff9681f8e407dcc2c5508d6d67f5bce0088b2e/src/error-code.ts#L103)
+Defined in: [src/error-code.ts:103](https://github.com/xiejay97/njs-modbus/blob/94934af5319b7b0abe61b011b1042da42b268289/src/error-code.ts#L103)
 
 Map an arbitrary `Error` back to a Modbus exception code for transport on
 the wire. Used by the slave dispatch path when a user handler throws.
