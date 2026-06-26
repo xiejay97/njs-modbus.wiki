@@ -1,6 +1,6 @@
 # Enumeration: PhysicalLayerState
 
-Defined in: [src/plugins/vars.ts:19](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/vars.ts#L19)
+Defined in: [src/plugins/vars.ts:19](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/vars.ts#L19)
 
 Lifecycle states of a physical layer (serial port, TCP server/client, UDP socket).
 
@@ -10,7 +10,7 @@ Lifecycle states of a physical layer (serial port, TCP server/client, UDP socket
 
 > **CLOSED**: `"closed"`
 
-Defined in: [src/plugins/vars.ts:23](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/vars.ts#L23)
+Defined in: [src/plugins/vars.ts:23](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/vars.ts#L23)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [src/plugins/vars.ts:23](https://github.com/xiejay97/njs-modbus/blob
 
 > **CLOSING**: `"closing"`
 
-Defined in: [src/plugins/vars.ts:22](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/vars.ts#L22)
+Defined in: [src/plugins/vars.ts:22](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/vars.ts#L22)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [src/plugins/vars.ts:22](https://github.com/xiejay97/njs-modbus/blob
 
 > **OPEN**: `"open"`
 
-Defined in: [src/plugins/vars.ts:21](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/vars.ts#L21)
+Defined in: [src/plugins/vars.ts:21](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/vars.ts#L21)
 
 ***
 
@@ -34,4 +34,4 @@ Defined in: [src/plugins/vars.ts:21](https://github.com/xiejay97/njs-modbus/blob
 
 > **OPENING**: `"opening"`
 
-Defined in: [src/plugins/vars.ts:20](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/vars.ts#L20)
+Defined in: [src/plugins/vars.ts:20](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/vars.ts#L20)

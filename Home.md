@@ -321,18 +321,18 @@ Pure CPU encode/decode, no network I/O. Each op completes in sub-microsecond tim
 
 | Suite | Ops/sec | CPU (µs/op) |
 | --- | ---: | ---: |
-| TCP request encode | 9.59 M | 0.11 |
-| TCP response encode | 8.08 M | 0.13 |
-| TCP request decode | 9.04 M | 0.11 |
+| TCP request encode | 9.37 M | 0.11 |
+| TCP response encode | 7.83 M | 0.13 |
+| TCP request decode | 8.83 M | 0.11 |
 | TCP response decode | 8.90 M | 0.11 |
-| RTU request encode | 9.19 M | 0.11 |
-| RTU response encode | 1.93 M | 0.52 |
-| RTU request decode | 6.72 M | 0.15 |
-| RTU response decode | 1.88 M | 0.53 |
-| ASCII request encode | 9.15 M | 0.11 |
-| ASCII response encode | 2.47 M | 0.41 |
-| ASCII request decode | 7.31 M | 0.14 |
-| ASCII response decode | 1.79 M | 0.57 |
+| RTU request encode | 9.12 M | 0.11 |
+| RTU response encode | 1.91 M | 0.53 |
+| RTU request decode | 8.53 M | 0.12 |
+| RTU response decode | 1.98 M | 0.51 |
+| ASCII request encode | 8.83 M | 0.11 |
+| ASCII response encode | 2.44 M | 0.42 |
+| ASCII request decode | 7.84 M | 0.13 |
+| ASCII response decode | 2.53 M | 0.4 |
 
 All codec suites report `0` ns/op of GC pressure because the decode hot paths do not allocate on the JavaScript heap during steady-state operation.
 
@@ -342,16 +342,16 @@ FC 03 (read 50 holding registers) over loopback TCP and a 115200-baud `socat` PT
 
 | Transport | Library | Ops/sec | P50 (µs) | P99 (µs) |
 | --- | --- | ---: | ---: | ---: |
-| TCP sequential | **njs-modbus** | **99.83 k** | **8.5** | **40.4** |
-| TCP sequential | jsmodbus | 63.88 k | 13.3 | 59.5 |
-| TCP sequential | modbus-serial | 871 | 1,142.6 | 1,243.5 |
-| TCP 8 connections | **njs-modbus** | **115.26 k** | **59.4** | **159.1** |
-| TCP 8 connections | jsmodbus | 67.45 k | 99.7 | 265.1 |
-| TCP 8 connections | modbus-serial | 6.40 k | 1,234.1 | 1,429.1 |
-| RTU sequential | **njs-modbus** | **104** | **560.8** | **923.7** |
-| RTU sequential | jsmodbus | 104 | 577.9 | 1,010 |
-| RTU sequential | modbus-serial | 31 | 31,918.8 | 32,254.9 |
-| ASCII sequential | **njs-modbus** | **51** | **602.4** | **984** |
+| TCP sequential | **njs-modbus** | **94.81 k** | **8.7** | **43.9** |
+| TCP sequential | jsmodbus | 59.59 k | 13.6 | 65.7 |
+| TCP sequential | modbus-serial | 867 | 1,150.5 | 1,244.5 |
+| TCP 8 connections | **njs-modbus** | **109.23 k** | **60.7** | **179.8** |
+| TCP 8 connections | jsmodbus | 63.84 k | 102.6 | 299.7 |
+| TCP 8 connections | modbus-serial | 6.37 k | 1,241.3 | 1,437.6 |
+| RTU sequential | **njs-modbus** | **104** | **514.5** | **852.8** |
+| RTU sequential | jsmodbus | 104 | 546.4 | 927.3 |
+| RTU sequential | modbus-serial | 31 | 31,903.6 | 32,219.3 |
+| ASCII sequential | **njs-modbus** | **51** | **556.1** | **947.9** |
 
 ### Chaos Resilience
 

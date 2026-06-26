@@ -2,7 +2,7 @@
 
 > **generateAduHashFingerprint**(`buffer`, `n1?`, `n2?`, `n3?`, `n4?`): `number`
 
-Defined in: [src/utils/adu-fingerprint.ts:42](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/utils/adu-fingerprint.ts#L42)
+Defined in: [src/utils/adu-fingerprint.ts:42](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/utils/adu-fingerprint.ts#L42)
 
 Compute a 32-bit MurmurHash3-x86 fingerprint over up to four single-byte
 header arguments concatenated with an optional binary buffer.

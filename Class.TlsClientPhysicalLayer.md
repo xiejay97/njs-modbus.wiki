@@ -1,6 +1,6 @@
 # Class: TlsClientPhysicalLayer
 
-Defined in: [src/plugins/tls/tls-client-physical-layer.ts:31](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tls/tls-client-physical-layer.ts#L31)
+Defined in: [src/plugins/tls/tls-client-physical-layer.ts:31](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/tls/tls-client-physical-layer.ts#L31)
 
 TLS client physical layer.
 
@@ -17,7 +17,7 @@ on `secureConnect`.
 
 > **new TlsClientPhysicalLayer**(`options?`): `TlsClientPhysicalLayer`
 
-Defined in: [src/plugins/tls/tls-client-physical-layer.ts:55](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tls/tls-client-physical-layer.ts#L55)
+Defined in: [src/plugins/tls/tls-client-physical-layer.ts:55](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/tls/tls-client-physical-layer.ts#L55)
 
 #### Parameters
 
@@ -101,7 +101,7 @@ regular `'error'` listener is installed.
 
 > **get** **socket**(): `TLSSocket` | `null`
 
-Defined in: [src/plugins/tls/tls-client-physical-layer.ts:48](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tls/tls-client-physical-layer.ts#L48)
+Defined in: [src/plugins/tls/tls-client-physical-layer.ts:48](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/tls/tls-client-physical-layer.ts#L48)
 
 Underlying `TLSSocket` instance when connected, otherwise `null`.
 
@@ -117,7 +117,7 @@ Underlying `TLSSocket` instance when connected, otherwise `null`.
 
 > **get** **state**(): [`PhysicalLayerState`](Enumeration.PhysicalLayerState)
 
-Defined in: [src/plugins/tls/tls-client-physical-layer.ts:43](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tls/tls-client-physical-layer.ts#L43)
+Defined in: [src/plugins/tls/tls-client-physical-layer.ts:43](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/tls/tls-client-physical-layer.ts#L43)
 
 Current lifecycle state of this physical layer.
 
@@ -211,7 +211,7 @@ v0.1.26
 
 > **close**(`cb?`): `void`
 
-Defined in: [src/plugins/tls/tls-client-physical-layer.ts:154](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tls/tls-client-physical-layer.ts#L154)
+Defined in: [src/plugins/tls/tls-client-physical-layer.ts:154](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/tls/tls-client-physical-layer.ts#L154)
 
 Close the TLS socket and destroy any associated pipelines.
 
@@ -627,7 +627,7 @@ v0.3.0
 
 > **open**(`options`, `cb?`): `void`
 
-Defined in: [src/plugins/tls/tls-client-physical-layer.ts:69](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/plugins/tls/tls-client-physical-layer.ts#L69)
+Defined in: [src/plugins/tls/tls-client-physical-layer.ts:69](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/plugins/tls/tls-client-physical-layer.ts#L69)
 
 Connect to a remote Modbus TLS endpoint.
 

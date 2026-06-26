@@ -1,6 +1,6 @@
 # Interface: PipelineFaultEvent
 
-Defined in: [src/slave/types.ts:338](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/slave/types.ts#L338)
+Defined in: [src/slave/types.ts:338](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/slave/types.ts#L338)
 
 Payload emitted with the `pipelineFault` event when the slave has produced a
 response but the underlying pipeline layer could not transmit it.
@@ -11,7 +11,7 @@ response but the underlying pipeline layer could not transmit it.
 
 > **data**: `Buffer`
 
-Defined in: [src/slave/types.ts:361](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/slave/types.ts#L361)
+Defined in: [src/slave/types.ts:361](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/slave/types.ts#L361)
 
 Snapshot of the request PDU payload that triggered the attempted response.
 This is a copy of the original bytes and is safe to inspect or log.
@@ -22,7 +22,7 @@ This is a copy of the original bytes and is safe to inspect or log.
 
 > **error**: `Error`
 
-Defined in: [src/slave/types.ts:370](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/slave/types.ts#L370)
+Defined in: [src/slave/types.ts:370](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/slave/types.ts#L370)
 
 The error returned by the pipeline layer's write operation.
 
@@ -32,7 +32,7 @@ The error returned by the pipeline layer's write operation.
 
 > **fc**: `number`
 
-Defined in: [src/slave/types.ts:355](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/slave/types.ts#L355)
+Defined in: [src/slave/types.ts:355](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/slave/types.ts#L355)
 
 Modbus function code byte (0..255).
 
@@ -42,7 +42,7 @@ Modbus function code byte (0..255).
 
 > **message**: `string`
 
-Defined in: [src/slave/types.ts:346](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/slave/types.ts#L346)
+Defined in: [src/slave/types.ts:346](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/slave/types.ts#L346)
 
 Human-readable description of the failure; sufficient to diagnose the
 problem without inspecting [data](#data) / [responseRaw](#responseraw).
@@ -53,7 +53,7 @@ problem without inspecting [data](#data) / [responseRaw](#responseraw).
 
 > **responseRaw**: `Buffer`
 
-Defined in: [src/slave/types.ts:367](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/slave/types.ts#L367)
+Defined in: [src/slave/types.ts:367](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/slave/types.ts#L367)
 
 The raw, encoded response frame that the pipeline layer failed to write.
 This is the exact buffer passed to the pipeline layer's write operation.
@@ -64,7 +64,7 @@ This is the exact buffer passed to the pipeline layer's write operation.
 
 > `optional` **transaction?**: `number`
 
-Defined in: [src/slave/types.ts:349](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/slave/types.ts#L349)
+Defined in: [src/slave/types.ts:349](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/slave/types.ts#L349)
 
 TCP MBAP transaction identifier (big-endian, 16-bit), when available.
 
@@ -74,7 +74,7 @@ TCP MBAP transaction identifier (big-endian, 16-bit), when available.
 
 > **type**: `"write_failed"`
 
-Defined in: [src/slave/types.ts:340](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/slave/types.ts#L340)
+Defined in: [src/slave/types.ts:340](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/slave/types.ts#L340)
 
 Fault classification; see [PipelineFaultEventType](TypeAlias.PipelineFaultEventType).
 
@@ -84,6 +84,6 @@ Fault classification; see [PipelineFaultEventType](TypeAlias.PipelineFaultEventT
 
 > **unit**: `number`
 
-Defined in: [src/slave/types.ts:352](https://github.com/xiejay97/njs-modbus/blob/e46c321f137c56934b3a29d974338cbd447e5aef/src/slave/types.ts#L352)
+Defined in: [src/slave/types.ts:352](https://github.com/xiejay97/njs-modbus/blob/d05868417255f51043147cf7540910782699c6c9/src/slave/types.ts#L352)
 
 Modbus unit/slave address byte (0..247).
