@@ -1,6 +1,6 @@
 # Class: ModbusError
 
-Defined in: [src/error-code.ts:67](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/error-code.ts#L67)
+Defined in: [src/error-code.ts:67](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/error-code.ts#L67)
 
 Strongly-typed `Error` subclass that carries a Modbus exception code.
 
@@ -22,7 +22,7 @@ relying on `instanceof`.
 
 > **new ModbusError**(`code`, `message?`): `ModbusError`
 
-Defined in: [src/error-code.ts:73](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/error-code.ts#L73)
+Defined in: [src/error-code.ts:73](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/error-code.ts#L73)
 
 #### Parameters
 
@@ -65,7 +65,7 @@ Defined in: node\_modules/.pnpm/typescript@6.0.3/node\_modules/typescript/lib/li
 
 > `readonly` **code**: [`ErrorCode`](Enumeration.ErrorCode)
 
-Defined in: [src/error-code.ts:74](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/error-code.ts#L74)
+Defined in: [src/error-code.ts:74](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/error-code.ts#L74)
 
 Modbus exception code carried on the wire.
 

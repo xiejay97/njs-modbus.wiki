@@ -2,6 +2,6 @@
 
 > **TcpConnectionSecurityOptions** = [`ConnectionSecurityOptions`](Interface.ConnectionSecurityOptions)
 
-Defined in: [src/plugins/connection-security-options.ts:63](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/plugins/connection-security-options.ts#L63)
+Defined in: [src/plugins/connection-security-options.ts:63](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/plugins/connection-security-options.ts#L63)
 
 Security and resource-limit options for [TcpServerPhysicalLayer](Class.TcpServerPhysicalLayer).

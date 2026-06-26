@@ -1,6 +1,6 @@
 # Interface: ModbusMasterOptions\<P>
 
-Defined in: [src/master/master.ts:56](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/master/master.ts#L56)
+Defined in: [src/master/master.ts:56](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/master/master.ts#L56)
 
 Construction-time configuration for [ModbusMaster](Class.ModbusMaster).
 
@@ -25,7 +25,7 @@ Transport protocol literal — `'TCP'`, `'RTU'`, or `'ASCII'`.
 
 > **pipelineAdapter**: [`AbstractPipelineAdapter`](Interface.AbstractPipelineAdapter)
 
-Defined in: [src/master/master.ts:57](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/master/master.ts#L57)
+Defined in: [src/master/master.ts:57](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/master/master.ts#L57)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [src/master/master.ts:57](https://github.com/xiejay97/njs-modbus/blo
 
 > **protocol**: `P` *extends* `"TCP"` ? `object` : `P` *extends* `"RTU"` ? `object` : `object`
 
-Defined in: [src/master/master.ts:58](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/master/master.ts#L58)
+Defined in: [src/master/master.ts:58](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/master/master.ts#L58)
 
 ***
 
@@ -41,7 +41,7 @@ Defined in: [src/master/master.ts:58](https://github.com/xiejay97/njs-modbus/blo
 
 > `optional` **queueStrategy?**: `P` *extends* `"TCP"` ? [`ModbusQueueStrategy`](TypeAlias.ModbusQueueStrategy) : `"fifo"` | `"drop-stale"` | `"deduplicate"`
 
-Defined in: [src/master/master.ts:71](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/master/master.ts#L71)
+Defined in: [src/master/master.ts:71](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/master/master.ts#L71)
 
 Modbus ADU queue processing strategy.
 Controls pruning, deduplication, and scheduling behavior when new requests arrive.
@@ -57,6 +57,6 @@ Controls pruning, deduplication, and scheduling behavior when new requests arriv
 
 > `optional` **timeout?**: `number`
 
-Defined in: [src/master/master.ts:73](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/master/master.ts#L73)
+Defined in: [src/master/master.ts:73](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/master/master.ts#L73)
 
 Per-request timeout in ms. Default 1000.

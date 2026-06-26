@@ -1,6 +1,6 @@
 # Interface: CustomFunctionCode
 
-Defined in: [src/types.ts:157](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/types.ts#L157)
+Defined in: [src/types.ts:157](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/types.ts#L157)
 
 Defines a non-standard / user-defined Modbus function code.
 
@@ -24,7 +24,7 @@ Return a positive integer (>= 4, <= 256) for the total frame length.
 
 > **fc**: `number`
 
-Defined in: [src/types.ts:161](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/types.ts#L161)
+Defined in: [src/types.ts:161](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/types.ts#L161)
 
 Function code byte (0..255, excluding 0x80 exception bit).
 
@@ -34,7 +34,7 @@ Function code byte (0..255, excluding 0x80 exception bit).
 
 > `optional` **requestAddressRange?**: (`unit`, `fc`, `data`) => `object`
 
-Defined in: [src/types.ts:181](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/types.ts#L181)
+Defined in: [src/types.ts:181](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/types.ts#L181)
 
 Optional address-range extractor for access-control gating.
 
@@ -99,7 +99,7 @@ Address ranges touched by this request, keyed by table name.
 
 > `optional` **requestFingerprint?**: (`unit`, `fc`, `data`) => `number`
 
-Defined in: [src/types.ts:195](https://github.com/xiejay97/njs-modbus/blob/967ca303fbbbee7bc5bce499aea11af92fbecad2/src/types.ts#L195)
+Defined in: [src/types.ts:195](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/types.ts#L195)
 
 Optional fingerprint extractor for deduplication queue strategy.
 
