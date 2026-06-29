@@ -1,6 +1,6 @@
 # Class: TlsServerPhysicalLayer
 
-Defined in: [src/plugins/tls/tls-server-physical-layer.ts:35](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/plugins/tls/tls-server-physical-layer.ts#L35)
+Defined in: [src/plugins/tls/tls-server-physical-layer.ts:35](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/tls/tls-server-physical-layer.ts#L35)
 
 TLS server physical layer.
 
@@ -17,7 +17,7 @@ incoming TLS connection after the handshake succeeds.
 
 > **new TlsServerPhysicalLayer**(`options?`, `security?`): `TlsServerPhysicalLayer`
 
-Defined in: [src/plugins/tls/tls-server-physical-layer.ts:66](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/plugins/tls/tls-server-physical-layer.ts#L66)
+Defined in: [src/plugins/tls/tls-server-physical-layer.ts:66](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/tls/tls-server-physical-layer.ts#L66)
 
 #### Parameters
 
@@ -107,7 +107,7 @@ regular `'error'` listener is installed.
 
 > **get** **server**(): `Server` | `null`
 
-Defined in: [src/plugins/tls/tls-server-physical-layer.ts:58](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/plugins/tls/tls-server-physical-layer.ts#L58)
+Defined in: [src/plugins/tls/tls-server-physical-layer.ts:58](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/tls/tls-server-physical-layer.ts#L58)
 
 Underlying `Server` instance when listening, otherwise `null`.
 
@@ -123,7 +123,7 @@ Underlying `Server` instance when listening, otherwise `null`.
 
 > **get** **state**(): [`PhysicalLayerState`](Enumeration.PhysicalLayerState)
 
-Defined in: [src/plugins/tls/tls-server-physical-layer.ts:53](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/plugins/tls/tls-server-physical-layer.ts#L53)
+Defined in: [src/plugins/tls/tls-server-physical-layer.ts:53](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/tls/tls-server-physical-layer.ts#L53)
 
 Current lifecycle state of this physical layer.
 
@@ -217,7 +217,7 @@ v0.1.26
 
 > **close**(`cb?`): `void`
 
-Defined in: [src/plugins/tls/tls-server-physical-layer.ts:225](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/plugins/tls/tls-server-physical-layer.ts#L225)
+Defined in: [src/plugins/tls/tls-server-physical-layer.ts:225](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/tls/tls-server-physical-layer.ts#L225)
 
 Close the server and destroy any active connection pipelines.
 
@@ -633,7 +633,7 @@ v0.3.0
 
 > **open**(`options`, `cb?`): `void`
 
-Defined in: [src/plugins/tls/tls-server-physical-layer.ts:93](https://github.com/xiejay97/njs-modbus/blob/fb223a714373b4ae5a1c41b39b7a83c40bf4f9f3/src/plugins/tls/tls-server-physical-layer.ts#L93)
+Defined in: [src/plugins/tls/tls-server-physical-layer.ts:93](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/tls/tls-server-physical-layer.ts#L93)
 
 Start listening for incoming Modbus TLS connections.
 
