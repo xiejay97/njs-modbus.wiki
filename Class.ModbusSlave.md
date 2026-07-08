@@ -1,6 +1,6 @@
 # Class: ModbusSlave\<P>
 
-Defined in: [src/slave/slave.ts:154](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L154)
+Defined in: [src/slave/slave.ts:154](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L154)
 
 Modbus slave / server orchestrator.
 
@@ -36,7 +36,7 @@ Transport protocol literal — `'TCP'`, `'RTU'`, or `'ASCII'`.
 
 > **new ModbusSlave**<`P`>(`options`): `ModbusSlave`<`P`>
 
-Defined in: [src/slave/slave.ts:185](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L185)
+Defined in: [src/slave/slave.ts:185](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L185)
 
 #### Parameters
 
@@ -67,7 +67,7 @@ when `queueStrategy: 'concurrent'` is paired with a non-TCP protocol.
 
 > **addListener**: <`K`>(`eventName`, `listener`) => `this`
 
-Defined in: [src/utils/compact-event.ts:82](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/utils/compact-event.ts#L82)
+Defined in: [src/utils/compact-event.ts:82](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L82)
 
 Alias for [on](#on).
 
@@ -111,7 +111,7 @@ Callback invoked when the event fires.
 
 > `readonly` **enableWriteRangeLock**: `boolean`
 
-Defined in: [src/slave/slave.ts:156](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L156)
+Defined in: [src/slave/slave.ts:156](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L156)
 
 ***
 
@@ -119,7 +119,7 @@ Defined in: [src/slave/slave.ts:156](https://github.com/xiejay97/njs-modbus/blob
 
 > `readonly` **queueStrategy**: [`ModbusQueueStrategy`](TypeAlias.ModbusQueueStrategy)
 
-Defined in: [src/slave/slave.ts:155](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L155)
+Defined in: [src/slave/slave.ts:155](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L155)
 
 ***
 
@@ -127,7 +127,7 @@ Defined in: [src/slave/slave.ts:155](https://github.com/xiejay97/njs-modbus/blob
 
 > **removeListener**: <`K`>(`eventName`, `listener`) => `this`
 
-Defined in: [src/utils/compact-event.ts:84](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/utils/compact-event.ts#L84)
+Defined in: [src/utils/compact-event.ts:84](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L84)
 
 Alias for [off](#off).
 
@@ -173,7 +173,7 @@ Listener reference to remove.
 
 > **get** **destroyed**(): `boolean`
 
-Defined in: [src/slave/slave.ts:159](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L159)
+Defined in: [src/slave/slave.ts:159](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L159)
 
 `true` after [destroy](#destroy) has been called.
 
@@ -187,7 +187,7 @@ Defined in: [src/slave/slave.ts:159](https://github.com/xiejay97/njs-modbus/blob
 
 > **addCustomFunctionCode**(`cfc`, `response`): `void`
 
-Defined in: [src/slave/slave.ts:2070](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L2070)
+Defined in: [src/slave/slave.ts:2070](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L2070)
 
 Register a custom function code and its handler on this slave.
 
@@ -220,7 +220,7 @@ Handler called to produce the response PDU.
 
 > **addUnit**(`unit`, `model`): `ModbusSlave`<`P`>
 
-Defined in: [src/slave/slave.ts:2033](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L2033)
+Defined in: [src/slave/slave.ts:2033](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L2033)
 
 Register a unit model that will handle requests for `unit`.
 
@@ -254,7 +254,7 @@ When `unit` is not an integer in `1..247`.
 
 > **deleteAccessAuthorizer**(): `void`
 
-Defined in: [src/slave/slave.ts:2133](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L2133)
+Defined in: [src/slave/slave.ts:2133](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L2133)
 
 Remove the access-control policy installed by [setAccessAuthorizer](#setaccessauthorizer).
 
@@ -273,7 +273,7 @@ access-control gate until a new authorizer is installed.
 
 > **destroy**(): `void`
 
-Defined in: [src/slave/slave.ts:2146](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L2146)
+Defined in: [src/slave/slave.ts:2146](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L2146)
 
 Destroy the slave and release all resources.
 
@@ -293,7 +293,7 @@ listeners are detached.
 
 > `protected` **emit**<`K`>(`eventName`, ...`args`): `boolean`
 
-Defined in: [src/utils/compact-event.ts:179](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/utils/compact-event.ts#L179)
+Defined in: [src/utils/compact-event.ts:179](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L179)
 
 Synchronously invoke all listeners for `eventName`.
 
@@ -335,7 +335,7 @@ Arguments passed to each listener.
 
 > `protected` **emitLazy**<`K`>(`eventName`, `payloadFactory`): `boolean`
 
-Defined in: [src/utils/compact-event.ts:265](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/utils/compact-event.ts#L265)
+Defined in: [src/utils/compact-event.ts:265](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L265)
 
 Emit a single-argument event, but only compute the payload if listeners
 are registered.
@@ -378,7 +378,7 @@ Factory called once when at least one listener exists.
 
 > **off**<`K`>(`eventName`, `listener`): `this`
 
-Defined in: [src/utils/compact-event.ts:139](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/utils/compact-event.ts#L139)
+Defined in: [src/utils/compact-event.ts:139](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L139)
 
 Remove a previously registered listener for `eventName`.
 
@@ -420,7 +420,7 @@ Listener reference to remove.
 
 > **on**<`K`>(`eventName`, `listener`): `this`
 
-Defined in: [src/utils/compact-event.ts:101](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/utils/compact-event.ts#L101)
+Defined in: [src/utils/compact-event.ts:101](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L101)
 
 Register a listener for `eventName`.
 
@@ -462,7 +462,7 @@ Callback invoked when the event fires.
 
 > **once**<`K`>(`eventName`, `listener`): `this`
 
-Defined in: [src/utils/compact-event.ts:121](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/utils/compact-event.ts#L121)
+Defined in: [src/utils/compact-event.ts:121](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L121)
 
 Register a one-time listener for `eventName`.
 
@@ -506,7 +506,7 @@ Callback invoked when the event fires.
 
 > **removeAllCustomFunctionCodes**(): `void`
 
-Defined in: [src/slave/slave.ts:2096](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L2096)
+Defined in: [src/slave/slave.ts:2096](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L2096)
 
 Remove all custom function codes registered on this slave.
 
@@ -522,7 +522,7 @@ Remove all custom function codes registered on this slave.
 
 > **removeAllListeners**(`event?`): `this`
 
-Defined in: [src/utils/compact-event.ts:162](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/utils/compact-event.ts#L162)
+Defined in: [src/utils/compact-event.ts:162](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L162)
 
 Remove all listeners for a specific event, or for all events.
 
@@ -550,7 +550,7 @@ Optional event name. When omitted, every listener is cleared.
 
 > **removeAllUnits**(): `void`
 
-Defined in: [src/slave/slave.ts:2056](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L2056)
+Defined in: [src/slave/slave.ts:2056](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L2056)
 
 Unregister every unit model on this slave.
 
@@ -566,7 +566,7 @@ Unregister every unit model on this slave.
 
 > **removeCustomFunctionCode**(`fc`): `void`
 
-Defined in: [src/slave/slave.ts:2086](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L2086)
+Defined in: [src/slave/slave.ts:2086](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L2086)
 
 Unregister a previously added custom function code.
 
@@ -590,7 +590,7 @@ Function code byte to remove.
 
 > **removeUnit**(`unit`): `void`
 
-Defined in: [src/slave/slave.ts:2047](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L2047)
+Defined in: [src/slave/slave.ts:2047](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L2047)
 
 Unregister the model for `unit`.
 
@@ -614,7 +614,7 @@ Unit / slave address to remove.
 
 > **setAccessAuthorizer**(`authorizer`): `void`
 
-Defined in: [src/slave/slave.ts:2121](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/slave/slave.ts#L2121)
+Defined in: [src/slave/slave.ts:2121](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L2121)
 
 Install an access-control policy on the slave.
 

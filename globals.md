@@ -1,4 +1,4 @@
-# njs-modbus v4.0.1
+# njs-modbus v4.1.0
 
 ## Enumerations
 
@@ -77,4 +77,5 @@
 *   [generateAduHashFingerprint](Function.generateAduHashFingerprint)
 *   [getCodeByError](Function.getCodeByError)
 *   [getErrorByCode](Function.getErrorByCode)
+*   [getErrorCodeByMessage](Function.getErrorCodeByMessage)
 *   [lrc](Function.lrc)

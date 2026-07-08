@@ -1,6 +1,6 @@
 # Class: UdpClientPipelineLayer
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:29](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/udp/udp-client-physical-layer.ts#L29)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:29](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/udp/udp-client-physical-layer.ts#L29)
 
 UDP client pipeline layer backed by a connected `node:dgram` `Socket`.
 
@@ -16,7 +16,7 @@ Emits `data` for incoming datagrams and `tx` after a successful `send`.
 
 > **new UdpClientPipelineLayer**(`physicalLayer`, `socket`): `UdpClientPipelineLayer`
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:56](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/udp/udp-client-physical-layer.ts#L56)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:56](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/udp/udp-client-physical-layer.ts#L56)
 
 #### Parameters
 
@@ -106,7 +106,7 @@ regular `'error'` listener is installed.
 
 > **get** **physicalLayer**(): [`AbstractPhysicalLayer`](Class.AbstractPhysicalLayer)
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:43](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/udp/udp-client-physical-layer.ts#L43)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:43](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/udp/udp-client-physical-layer.ts#L43)
 
 Parent physical layer that created this pipeline.
 
@@ -122,7 +122,7 @@ Parent physical layer that created this pipeline.
 
 > **get** **socket**(): `Socket`
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:48](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/udp/udp-client-physical-layer.ts#L48)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:48](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/udp/udp-client-physical-layer.ts#L48)
 
 Underlying `Socket` instance.
 
@@ -138,7 +138,7 @@ Underlying `Socket` instance.
 
 > **get** **state**(): [`PipelineLayerState`](Enumeration.PipelineLayerState)
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:38](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/udp/udp-client-physical-layer.ts#L38)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:38](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/udp/udp-client-physical-layer.ts#L38)
 
 Current lifecycle state of this pipeline.
 
@@ -232,7 +232,7 @@ v0.1.26
 
 > **destroy**(`cb?`): `void`
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:128](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/udp/udp-client-physical-layer.ts#L128)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:128](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/udp/udp-client-physical-layer.ts#L128)
 
 Close the UDP socket and tear down the pipeline.
 
@@ -991,7 +991,7 @@ v0.3.5
 
 > **write**(`data`, `cb?`): `void`
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:107](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/udp/udp-client-physical-layer.ts#L107)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:107](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/udp/udp-client-physical-layer.ts#L107)
 
 Send a frame through the connected UDP socket.
 

@@ -2,7 +2,7 @@
 
 > **ModbusQueueStrategy** = `"fifo"` | `"drop-stale"` | `"deduplicate"` | `"concurrent"`
 
-Defined in: [src/types.ts:124](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/types.ts#L124)
+Defined in: [src/types.ts:124](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/types.ts#L124)
 
 Modbus ADU queue processing strategy.
 

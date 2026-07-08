@@ -1,6 +1,6 @@
 # Interface: SerialPhysicalLayerOptions
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:30](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L30)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:30](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L30)
 
 Construction-time configuration for [SerialPhysicalLayer](Class.SerialPhysicalLayer).
 
@@ -15,7 +15,7 @@ tuple — every other field has a hardware-safe default.
 
 > **baudRate**: `number`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:36](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L36)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:36](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L36)
 
 The baud rate of the port to be opened. This should match one of the commonly available baud rates, such as 110, 300, 1200, 2400, 4800, 9600, 14400, 19200, 38400, 57600, or 115200. Custom rates are supported best effort per platform. The device connected to the serial port is not guaranteed to support the requested baud rate, even if the port itself supports that baud rate.
 
@@ -25,7 +25,7 @@ The baud rate of the port to be opened. This should match one of the commonly av
 
 > `optional` **dataBits?**: `5` | `6` | `8` | `7`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:38](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L38)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:38](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L38)
 
 Must be one of these: 5, 6, 7, or 8. Defaults to 8
 
@@ -35,7 +35,7 @@ Must be one of these: 5, 6, 7, or 8. Defaults to 8
 
 > `optional` **endOnClose?**: `boolean`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:58](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L58)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:58](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L58)
 
 Emit 'end' on port close. Defaults to false
 
@@ -45,7 +45,7 @@ Emit 'end' on port close. Defaults to false
 
 > `optional` **highWaterMark?**: `number`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:56](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L56)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:56](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L56)
 
 The size of the read and write buffers. Defaults to 64k
 
@@ -55,7 +55,7 @@ The size of the read and write buffers. Defaults to 64k
 
 > `optional` **hupcl?**: `boolean`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:54](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L54)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:54](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L54)
 
 drop DTR on close. Defaults to true
 
@@ -65,7 +65,7 @@ drop DTR on close. Defaults to true
 
 > `optional` **lock?**: `boolean`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:40](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L40)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:40](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L40)
 
 Prevent other processes from opening the port. Windows does not currently support `false`. Defaults to true
 
@@ -75,7 +75,7 @@ Prevent other processes from opening the port. Windows does not currently suppor
 
 > `optional` **parity?**: `"none"` | `"even"` | `"odd"` | `"mark"` | `"space"`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:44](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L44)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:44](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L44)
 
 Device parity. Defaults to none
 
@@ -85,7 +85,7 @@ Device parity. Defaults to none
 
 > **path**: `string`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:32](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L32)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:32](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L32)
 
 The system path of the serial port you want to open. For example, `/dev/tty.XXX` on Mac/Linux, or `COM1` on Windows
 
@@ -95,7 +95,7 @@ The system path of the serial port you want to open. For example, `/dev/tty.XXX`
 
 > `optional` **rtscts?**: `boolean`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:46](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L46)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:46](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L46)
 
 Flow control Setting. Defaults to false
 
@@ -105,7 +105,7 @@ Flow control Setting. Defaults to false
 
 > `optional` **rtsMode?**: `"handshake"` | `"enable"` | `"toggle"`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:64](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L64)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:64](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L64)
 
 RTS mode. Defaults to handshake (Windows only)
 
@@ -115,7 +115,7 @@ RTS mode. Defaults to handshake (Windows only)
 
 > `optional` **stopBits?**: `1` | `2` | `1.5`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:42](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L42)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:42](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L42)
 
 Must be 1, 1.5 or 2. Defaults to 1
 
@@ -125,7 +125,7 @@ Must be 1, 1.5 or 2. Defaults to 1
 
 > `optional` **vmin?**: `number`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:60](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L60)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:60](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L60)
 
 see `man termios`. Defaults to 1 (Darwin/Linux only)
 
@@ -135,7 +135,7 @@ see `man termios`. Defaults to 1 (Darwin/Linux only)
 
 > `optional` **vtime?**: `number`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:62](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L62)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:62](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L62)
 
 see `man termios`. Defaults to 0 (Darwin/Linux only)
 
@@ -145,7 +145,7 @@ see `man termios`. Defaults to 0 (Darwin/Linux only)
 
 > `optional` **xany?**: `boolean`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:52](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L52)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:52](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L52)
 
 Flow control Setting. Defaults to false
 
@@ -155,7 +155,7 @@ Flow control Setting. Defaults to false
 
 > `optional` **xoff?**: `boolean`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:50](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L50)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:50](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L50)
 
 Flow control Setting. Defaults to false
 
@@ -165,6 +165,6 @@ Flow control Setting. Defaults to false
 
 > `optional` **xon?**: `boolean`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:48](https://github.com/xiejay97/njs-modbus/blob/2015e2265c6ba71b749a8ae708c9f46fbe9ce650/src/plugins/serial/serial-physical-layer.ts#L48)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:48](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/plugins/serial/serial-physical-layer.ts#L48)
 
 Flow control Setting. Defaults to false
