@@ -1,6 +1,6 @@
 # Class: ModbusMaster\<P>
 
-Defined in: [src/master/master.ts:206](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L206)
+Defined in: [src/master/master.ts:234](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L234)
 
 Modbus master / client orchestrator.
 
@@ -44,7 +44,7 @@ Transport protocol literal — `'TCP'`, `'RTU'`, or `'ASCII'`.
 
 > **new ModbusMaster**<`P`>(`options`): `ModbusMaster`<`P`>
 
-Defined in: [src/master/master.ts:275](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L275)
+Defined in: [src/master/master.ts:320](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L320)
 
 #### Parameters
 
@@ -53,9 +53,10 @@ Defined in: [src/master/master.ts:275](https://github.com/xiejay97/njs-modbus/bl
 [`ModbusMasterOptions`](Interface.ModbusMasterOptions)<`P`>
 
 Construction options; `protocol` is mandatory,
-`queueStrategy` defaults to `'drop-stale'`, and `timeout`
-defaults to 1000 ms. An optional `customFunctionCodes` array can be
-supplied to pre-register non-standard function codes.
+`queueStrategy` defaults to `'drop-stale'`, `responseTimeout`
+defaults to 1000 ms, and `totalTimeout` defaults to `Infinity` (no cap).
+An optional `customFunctionCodes` array can be supplied to pre-register
+non-standard function codes.
 
 #### Returns
 
@@ -80,7 +81,7 @@ no way to match responses back to requests.
 
 > **addListener**: <`K`>(`eventName`, `listener`) => `this`
 
-Defined in: [src/utils/compact-event.ts:82](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L82)
+Defined in: [src/utils/compact-event.ts:82](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/utils/compact-event.ts#L82)
 
 Alias for [on](#on).
 
@@ -122,15 +123,15 @@ Callback invoked when the event fires.
 
 ### handleFC17
 
-> **handleFC17**: {(`unit`, `serverIdLength?`, `timeout?`): `Promise`<`void`>; (`unit`, `serverIdLength?`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`ServerId`](Interface.ServerId)>>; }
+> **handleFC17**: {(`unit`, `serverIdLength?`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `serverIdLength?`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`ServerId`](Interface.ServerId)>>; }
 
-Defined in: [src/master/master.ts:1356](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1356)
+Defined in: [src/master/master.ts:1589](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1589)
 
 Alias for [reportServerId](#reportserverid).
 
 #### Call Signature
 
-> (`unit`, `serverIdLength?`, `timeout?`): `Promise`<`void`>
+> (`unit`, `serverIdLength?`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 17 — Report Server ID (V1.1b3 §6.13). Queries the slave for its
 vendor-specific identification block.
@@ -152,11 +153,19 @@ Number of bytes the slave is expected to use for
 `additionalData` so legacy multi-byte server IDs can be parsed
 without losing the trailing payload.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -173,7 +182,7 @@ disagrees with the actual response length.
 
 #### Call Signature
 
-> (`unit`, `serverIdLength?`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`ServerId`](Interface.ServerId)>>
+> (`unit`, `serverIdLength?`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`ServerId`](Interface.ServerId)>>
 
 FC 17 — Report Server ID (V1.1b3 §6.13). Queries the slave for its
 vendor-specific identification block.
@@ -195,11 +204,19 @@ Number of bytes the slave is expected to use for
 `additionalData` so legacy multi-byte server IDs can be parsed
 without losing the trailing payload.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -218,15 +235,15 @@ disagrees with the actual response length.
 
 ### handleFC22
 
-> **handleFC22**: {(`unit`, `address`, `andMask`, `orMask`, `timeout?`): `Promise`<`void`>; (`unit`, `address`, `andMask`, `orMask`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<{ `andMask`: `number`; `orMask`: `number`; }>>; }
+> **handleFC22**: {(`unit`, `address`, `andMask`, `orMask`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `andMask`, `orMask`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<{ `andMask`: `number`; `orMask`: `number`; }>>; }
 
-Defined in: [src/master/master.ts:1416](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1416)
+Defined in: [src/master/master.ts:1662](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1662)
 
 Alias for [maskWriteRegister](#maskwriteregister).
 
 #### Call Signature
 
-> (`unit`, `address`, `andMask`, `orMask`, `timeout?`): `Promise`<`void`>
+> (`unit`, `address`, `andMask`, `orMask`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 22 — Mask Write Register (V1.1b3 §6.16). Atomically updates one
 holding register: `result = (current AND andMask) OR (orMask AND NOT andMask)`.
@@ -257,11 +274,19 @@ Zero-based register address (0..0xFFFF).
 
 16-bit OR mask (0..0xFFFF).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -276,7 +301,7 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> (`unit`, `address`, `andMask`, `orMask`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<{ `andMask`: `number`; `orMask`: `number`; }>>
+> (`unit`, `address`, `andMask`, `orMask`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<{ `andMask`: `number`; `orMask`: `number`; }>>
 
 FC 22 — Mask Write Register (V1.1b3 §6.16). Atomically updates one
 holding register: `result = (current AND andMask) OR (orMask AND NOT andMask)`.
@@ -307,11 +332,19 @@ Zero-based register address (0..0xFFFF).
 
 16-bit OR mask (0..0xFFFF).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -328,15 +361,15 @@ Same as [readCoils](#readcoils).
 
 ### handleFC23
 
-> **handleFC23**: {(`unit`, `read`, `write`, `timeout?`): `Promise`<`void`>; <`T`>(`unit`, `read`, `write`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>; }
+> **handleFC23**: {(`unit`, `read`, `write`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; <`T`>(`unit`, `read`, `write`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>; }
 
-Defined in: [src/master/master.ts:1483](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1483)
+Defined in: [src/master/master.ts:1741](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1741)
 
 Alias for [readAndWriteMultipleRegisters](#readandwritemultipleregisters).
 
 #### Call Signature
 
-> (`unit`, `read`, `write`, `timeout?`): `Promise`<`void`>
+> (`unit`, `read`, `write`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 23 — Read/Write Multiple Registers (V1.1b3 §6.17). Atomically
 performs a write-then-read against two register windows in one frame.
@@ -374,11 +407,19 @@ Write window: `{ address, value }` where `value` is an
 
 `ArrayLike`<`number`>
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -393,7 +434,7 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> <`T`>(`unit`, `read`, `write`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
+> <`T`>(`unit`, `read`, `write`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
 
 FC 23 — Read/Write Multiple Registers (V1.1b3 §6.17). Atomically
 performs a write-then-read against two register windows in one frame.
@@ -437,11 +478,19 @@ Write window: `{ address, value }` where `value` is an
 
 `T`
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -458,15 +507,15 @@ Same as [readCoils](#readcoils).
 
 ### handleFC43\_14
 
-> **handleFC43\_14**: {(`unit`, `readDeviceIDCode`, `objectId`, `timeout?`): `Promise`<`void`>; (`unit`, `readDeviceIDCode`, `objectId`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`DeviceIdentification`](Interface.DeviceIdentification)>>; }
+> **handleFC43\_14**: {(`unit`, `readDeviceIDCode`, `objectId`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `readDeviceIDCode`, `objectId`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`DeviceIdentification`](Interface.DeviceIdentification)>>; }
 
-Defined in: [src/master/master.ts:1571](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1571)
+Defined in: [src/master/master.ts:1835](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1835)
 
 Alias for [readDeviceIdentification](#readdeviceidentification).
 
 #### Call Signature
 
-> (`unit`, `readDeviceIDCode`, `objectId`, `timeout?`): `Promise`<`void`>
+> (`unit`, `readDeviceIDCode`, `objectId`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 43 / MEI 14 — Read Device Identification (V1.1b3 §6.21). Queries
 the slave's TLV identification table.
@@ -499,11 +548,19 @@ extended; `4` for individual access — see `ReadDeviceIDCode`.
 Starting object id (0..0xFF). For streaming
 reads, the slave returns objects starting from this id.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -522,7 +579,7 @@ does not match the cumulative TLV body length.
 
 #### Call Signature
 
-> (`unit`, `readDeviceIDCode`, `objectId`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`DeviceIdentification`](Interface.DeviceIdentification)>>
+> (`unit`, `readDeviceIDCode`, `objectId`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`DeviceIdentification`](Interface.DeviceIdentification)>>
 
 FC 43 / MEI 14 — Read Device Identification (V1.1b3 §6.21). Queries
 the slave's TLV identification table.
@@ -555,11 +612,19 @@ extended; `4` for individual access — see `ReadDeviceIDCode`.
 Starting object id (0..0xFF). For streaming
 reads, the slave returns objects starting from this id.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -580,15 +645,15 @@ does not match the cumulative TLV body length.
 
 ### handleFC8\_0
 
-> **handleFC8\_0**: {(`unit`, `data`, `timeout?`): `Promise`<`void`>; (`unit`, `data`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>; }
+> **handleFC8\_0**: {(`unit`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>; }
 
-Defined in: [src/master/master.ts:1123](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1123)
+Defined in: [src/master/master.ts:1321](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1321)
 
 Alias for [diagnosticsReturnQueryData](#diagnosticsreturnquerydata).
 
 #### Call Signature
 
-> (`unit`, `data`, `timeout?`): `Promise`<`void`>
+> (`unit`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 8 / Sub-function 0x0000 — Diagnostics: Return Query Data (V1.1b3 §6.8).
 Sends a 2-byte sub-function code (`0x0000`) and a 2-byte data value; the
@@ -608,11 +673,20 @@ Unit / slave address; `0` = broadcast.
 
 16-bit diagnostic data value (0..0xFFFF) sent big-endian.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override in milliseconds.
+Per-request response-timeout override in milliseconds
+
+*   deadline for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override in milliseconds, or
+`Infinity` for no cap on the full cycle.
 
 ##### Returns
 
@@ -628,7 +702,7 @@ when the echoed data does not match the request.
 
 #### Call Signature
 
-> (`unit`, `data`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>
+> (`unit`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>
 
 FC 8 / Sub-function 0x0000 — Diagnostics: Return Query Data (V1.1b3 §6.8).
 Sends a 2-byte sub-function code (`0x0000`) and a 2-byte data value; the
@@ -648,11 +722,20 @@ Unit / slave address; `0` = broadcast.
 
 16-bit diagnostic data value (0..0xFFFF) sent big-endian.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override in milliseconds.
+Per-request response-timeout override in milliseconds
+
+*   deadline for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override in milliseconds, or
+`Infinity` for no cap on the full cycle.
 
 ##### Returns
 
@@ -672,7 +755,7 @@ when the echoed data does not match the request.
 
 > `readonly` **queueStrategy**: [`ModbusQueueStrategy`](TypeAlias.ModbusQueueStrategy)
 
-Defined in: [src/master/master.ts:208](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L208)
+Defined in: [src/master/master.ts:236](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L236)
 
 Resolved queue strategy — see [ModbusQueueStrategy](TypeAlias.ModbusQueueStrategy).
 
@@ -682,7 +765,7 @@ Resolved queue strategy — see [ModbusQueueStrategy](TypeAlias.ModbusQueueStrat
 
 > **removeListener**: <`K`>(`eventName`, `listener`) => `this`
 
-Defined in: [src/utils/compact-event.ts:84](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L84)
+Defined in: [src/utils/compact-event.ts:84](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/utils/compact-event.ts#L84)
 
 Alias for [off](#off).
 
@@ -722,27 +805,40 @@ Listener reference to remove.
 
 ***
 
-### timeout
+### responseTimeout
 
-> `readonly` **timeout**: `number`
+> `readonly` **responseTimeout**: `number`
 
-Defined in: [src/master/master.ts:210](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L210)
+Defined in: [src/master/master.ts:238](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L238)
 
-Default per-request timeout in milliseconds.
+Default per-request response timeout in milliseconds - deadline for the first response byte.
+
+***
+
+### totalTimeout
+
+> `readonly` **totalTimeout**: `number`
+
+Defined in: [src/master/master.ts:245](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L245)
+
+Default per-request total timeout in milliseconds - hard cap on the full
+request/response cycle. `Infinity` means no cap: a response that starts
+arriving but never completes will hang indefinitely. Set a finite value to
+guarantee termination.
 
 ***
 
 ### writeFC1
 
-> **writeFC1**: {(`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>; }
+> **writeFC1**: {(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>; }
 
-Defined in: [src/master/master.ts:859](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L859)
+Defined in: [src/master/master.ts:978](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L978)
 
 Alias for [readCoils](#readcoils) — kept for users that prefer the FC-numeric naming.
 
 #### Call Signature
 
-> (`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>
+> (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 1 — Read Coils (V1.1b3 §6.1). Reads `length` discrete coil values
 starting at `address`.
@@ -768,12 +864,20 @@ Zero-based coil starting address (0..0xFFFF).
 
 Number of coils to read (1..2000 per spec).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override in milliseconds; defaults
-to [timeout](#writefc1).
+Per-request response-timeout override in milliseconds;
+defaults to [responseTimeout](#writefc1). Deadline for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override in milliseconds;
+defaults to [totalTimeout](#writefc1). Hard ceiling on the full cycle;
+`Infinity` = no cap.
 
 ##### Returns
 
@@ -784,12 +888,13 @@ is a length-`length` `(0 | 1)[]` of 0/1 values.
 
 ##### Throws
 
-`Error('Request timed out')` when no response arrives within `timeout`;
+`Error('Request timed out')` when no response arrives within
+`responseTimeout` (or the full cycle exceeds `totalTimeout` when set);
 typed [ModbusError](Class.ModbusError) when the slave returns an exception response.
 
 #### Call Signature
 
-> (`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>
+> (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>
 
 FC 1 — Read Coils (V1.1b3 §6.1). Reads `length` discrete coil values
 starting at `address`.
@@ -815,12 +920,20 @@ Zero-based coil starting address (0..0xFFFF).
 
 Number of coils to read (1..2000 per spec).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override in milliseconds; defaults
-to [timeout](#writefc1).
+Per-request response-timeout override in milliseconds;
+defaults to [responseTimeout](#writefc1). Deadline for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override in milliseconds;
+defaults to [totalTimeout](#writefc1). Hard ceiling on the full cycle;
+`Infinity` = no cap.
 
 ##### Returns
 
@@ -831,22 +944,23 @@ is a length-`length` `(0 | 1)[]` of 0/1 values.
 
 ##### Throws
 
-`Error('Request timed out')` when no response arrives within `timeout`;
+`Error('Request timed out')` when no response arrives within
+`responseTimeout` (or the full cycle exceeds `totalTimeout` when set);
 typed [ModbusError](Class.ModbusError) when the slave returns an exception response.
 
 ***
 
 ### writeFC15
 
-> **writeFC15**: {(`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>; <`T`>(`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>; }
+> **writeFC15**: {(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; <`T`>(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>; }
 
-Defined in: [src/master/master.ts:1176](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1176)
+Defined in: [src/master/master.ts:1387](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1387)
 
 Alias for [writeMultipleCoils](#writemultiplecoils).
 
 #### Call Signature
 
-> (`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>
+> (`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 15 — Write Multiple Coils (V1.1b3 §6.11). Writes a contiguous block
 of coil values starting at `address`.
@@ -876,11 +990,19 @@ Zero-based coil starting address (0..0xFFFF).
 Coil values to write — `ArrayLike<0 | 1>` where element `i`
 is `0` (OFF) or `1` (ON). Length must be 1..1968 per spec.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -895,7 +1017,7 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> <`T`>(`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>
+> <`T`>(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>
 
 FC 15 — Write Multiple Coils (V1.1b3 §6.11). Writes a contiguous block
 of coil values starting at `address`.
@@ -931,11 +1053,19 @@ Zero-based coil starting address (0..0xFFFF).
 Coil values to write — `ArrayLike<0 | 1>` where element `i`
 is `0` (OFF) or `1` (ON). Length must be 1..1968 per spec.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -952,15 +1082,15 @@ Same as [readCoils](#readcoils).
 
 ### writeFC16
 
-> **writeFC16**: {(`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>; <`T`>(`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>; }
+> **writeFC16**: {(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; <`T`>(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>; }
 
-Defined in: [src/master/master.ts:1284](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1284)
+Defined in: [src/master/master.ts:1506](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1506)
 
 Alias for [writeMultipleRegisters](#writemultipleregisters).
 
 #### Call Signature
 
-> (`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>
+> (`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 16 — Write Multiple Registers (V1.1b3 §6.12). Writes a contiguous
 block of 16-bit holding-register values starting at `address`.
@@ -986,11 +1116,19 @@ Zero-based register starting address (0..0xFFFF).
 Register values to write as an `ArrayLike<number>` (each
 element is a 16-bit word, 0..0xFFFF). Length must be 1..123 per spec.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1005,7 +1143,7 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> <`T`>(`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>
+> <`T`>(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>
 
 FC 16 — Write Multiple Registers (V1.1b3 §6.12). Writes a contiguous
 block of 16-bit holding-register values starting at `address`.
@@ -1037,11 +1175,19 @@ Zero-based register starting address (0..0xFFFF).
 Register values to write as an `ArrayLike<number>` (each
 element is a 16-bit word, 0..0xFFFF). Length must be 1..123 per spec.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1058,15 +1204,15 @@ Same as [readCoils](#readcoils).
 
 ### writeFC2
 
-> **writeFC2**: {(`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>; }
+> **writeFC2**: {(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>; }
 
-Defined in: [src/master/master.ts:882](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L882)
+Defined in: [src/master/master.ts:1017](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1017)
 
 Alias for [readDiscreteInputs](#readdiscreteinputs).
 
 #### Call Signature
 
-> (`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>
+> (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 2 — Read Discrete Inputs (V1.1b3 §6.2). Identical request/response
 shape to FC 1, against the read-only discrete-input table.
@@ -1091,11 +1237,19 @@ Zero-based discrete-input starting address (0..0xFFFF).
 
 Number of inputs to read (1..2000).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1109,7 +1263,7 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> (`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>
+> (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>
 
 FC 2 — Read Discrete Inputs (V1.1b3 §6.2). Identical request/response
 shape to FC 1, against the read-only discrete-input table.
@@ -1134,11 +1288,19 @@ Zero-based discrete-input starting address (0..0xFFFF).
 
 Number of inputs to read (1..2000).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1154,15 +1316,15 @@ Same as [readCoils](#readcoils).
 
 ### writeFC3
 
-> **writeFC3**: {(`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>; }
+> **writeFC3**: {(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>; }
 
-Defined in: [src/master/master.ts:971](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L971)
+Defined in: [src/master/master.ts:1119](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1119)
 
 Alias for [readHoldingRegisters](#readholdingregisters).
 
 #### Call Signature
 
-> (`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>
+> (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 3 — Read Holding Registers (V1.1b3 §6.3). Reads `length` holding
 registers starting at `address`.
@@ -1187,11 +1349,19 @@ Zero-based register starting address (0..0xFFFF).
 
 Number of registers to read (1..125 per spec).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1206,7 +1376,7 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> (`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
+> (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
 
 FC 3 — Read Holding Registers (V1.1b3 §6.3). Reads `length` holding
 registers starting at `address`.
@@ -1231,11 +1401,19 @@ Zero-based register starting address (0..0xFFFF).
 
 Number of registers to read (1..125 per spec).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1252,15 +1430,15 @@ Same as [readCoils](#readcoils).
 
 ### writeFC4
 
-> **writeFC4**: {(`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>; }
+> **writeFC4**: {(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>; }
 
-Defined in: [src/master/master.ts:996](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L996)
+Defined in: [src/master/master.ts:1154](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1154)
 
 Alias for [readInputRegisters](#readinputregisters).
 
 #### Call Signature
 
-> (`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>
+> (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 4 — Read Input Registers (V1.1b3 §6.4). Identical request/response
 shape to FC 3, against the read-only input-register table.
@@ -1285,11 +1463,19 @@ Zero-based register starting address (0..0xFFFF).
 
 Number of registers to read (1..125).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1303,7 +1489,7 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> (`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
+> (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
 
 FC 4 — Read Input Registers (V1.1b3 §6.4). Identical request/response
 shape to FC 3, against the read-only input-register table.
@@ -1328,11 +1514,19 @@ Zero-based register starting address (0..0xFFFF).
 
 Number of registers to read (1..125).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1348,15 +1542,15 @@ Same as [readCoils](#readcoils).
 
 ### writeFC5
 
-> **writeFC5**: {(`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>; (`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`0` | `1`>>; }
+> **writeFC5**: {(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`0` | `1`>>; }
 
-Defined in: [src/master/master.ts:1020](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1020)
+Defined in: [src/master/master.ts:1188](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1188)
 
 Alias for [writeSingleCoil](#writesinglecoil).
 
 #### Call Signature
 
-> (`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>
+> (`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 5 — Write Single Coil (V1.1b3 §6.5). Sets a single coil to ON / OFF.
 
@@ -1381,11 +1575,19 @@ Zero-based coil address (0..0xFFFF).
 Coil state — `0` for OFF (`0x0000` on the wire) or `1` for
 ON (`0xFF00`).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1399,7 +1601,7 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> (`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`0` | `1`>>
+> (`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`0` | `1`>>
 
 FC 5 — Write Single Coil (V1.1b3 §6.5). Sets a single coil to ON / OFF.
 
@@ -1424,11 +1626,19 @@ Zero-based coil address (0..0xFFFF).
 Coil state — `0` for OFF (`0x0000` on the wire) or `1` for
 ON (`0xFF00`).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1444,15 +1654,15 @@ Same as [readCoils](#readcoils).
 
 ### writeFC6
 
-> **writeFC6**: {(`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>; (`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>; }
+> **writeFC6**: {(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>; }
 
-Defined in: [src/master/master.ts:1072](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1072)
+Defined in: [src/master/master.ts:1255](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1255)
 
 Alias for [writeSingleRegister](#writesingleregister).
 
 #### Call Signature
 
-> (`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>
+> (`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
 FC 6 — Write Single Register (V1.1b3 §6.6). Writes one 16-bit value
 into the holding-register table.
@@ -1477,11 +1687,19 @@ Zero-based register address (0..0xFFFF).
 
 Big-endian 16-bit value to write (0..0xFFFF).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1495,7 +1713,7 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> (`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>
+> (`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>
 
 FC 6 — Write Single Register (V1.1b3 §6.6). Writes one 16-bit value
 into the holding-register table.
@@ -1520,11 +1738,19 @@ Zero-based register address (0..0xFFFF).
 
 Big-endian 16-bit value to write (0..0xFFFF).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1544,7 +1770,7 @@ Same as [readCoils](#readcoils).
 
 > **get** **destroyed**(): `boolean`
 
-Defined in: [src/master/master.ts:222](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L222)
+Defined in: [src/master/master.ts:257](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L257)
 
 `true` after [destroy](#destroy) has been called.
 
@@ -1560,7 +1786,7 @@ Defined in: [src/master/master.ts:222](https://github.com/xiejay97/njs-modbus/bl
 
 > **get** **transactionId**(): `number`
 
-Defined in: [src/master/master.ts:217](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L217)
+Defined in: [src/master/master.ts:252](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L252)
 
 The next 16-bit TCP transaction identifier that will be stamped into an
 outbound MBAP header. For RTU and ASCII transports the counter is unused
@@ -1576,7 +1802,7 @@ and remains at its initial value.
 
 > **addCustomFunctionCode**(`cfc`): `void`
 
-Defined in: [src/master/master.ts:1755](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1755)
+Defined in: [src/master/master.ts:2048](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L2048)
 
 Register a custom (non-standard) function code for outbound requests.
 
@@ -1601,7 +1827,7 @@ Custom function-code descriptor.
 
 > **deleteAccessAuthorizer**(): `void`
 
-Defined in: [src/master/master.ts:1813](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1813)
+Defined in: [src/master/master.ts:2106](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L2106)
 
 Remove the access-control policy installed by [setAccessAuthorizer](#setaccessauthorizer).
 
@@ -1620,7 +1846,7 @@ access-control gate until a new authorizer is installed.
 
 > **destroy**(): `void`
 
-Defined in: [src/master/master.ts:1824](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1824)
+Defined in: [src/master/master.ts:2117](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L2117)
 
 Destroy the master and cancel all pending activity.
 
@@ -1638,9 +1864,9 @@ timers are cleared, and listeners are removed.
 
 #### Call Signature
 
-> **diagnosticsReturnQueryData**(`unit`, `data`, `timeout?`): `Promise`<`void`>
+> **diagnosticsReturnQueryData**(`unit`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1137](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1137)
+Defined in: [src/master/master.ts:1338](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1338)
 
 FC 8 / Sub-function 0x0000 — Diagnostics: Return Query Data (V1.1b3 §6.8).
 Sends a 2-byte sub-function code (`0x0000`) and a 2-byte data value; the
@@ -1660,11 +1886,20 @@ Unit / slave address; `0` = broadcast.
 
 16-bit diagnostic data value (0..0xFFFF) sent big-endian.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override in milliseconds.
+Per-request response-timeout override in milliseconds
+
+*   deadline for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override in milliseconds, or
+`Infinity` for no cap on the full cycle.
 
 ##### Returns
 
@@ -1680,9 +1915,9 @@ when the echoed data does not match the request.
 
 #### Call Signature
 
-> **diagnosticsReturnQueryData**(`unit`, `data`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>
+> **diagnosticsReturnQueryData**(`unit`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>
 
-Defined in: [src/master/master.ts:1138](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1138)
+Defined in: [src/master/master.ts:1339](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1339)
 
 FC 8 / Sub-function 0x0000 — Diagnostics: Return Query Data (V1.1b3 §6.8).
 Sends a 2-byte sub-function code (`0x0000`) and a 2-byte data value; the
@@ -1702,11 +1937,20 @@ Unit / slave address; `0` = broadcast.
 
 16-bit diagnostic data value (0..0xFFFF) sent big-endian.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override in milliseconds.
+Per-request response-timeout override in milliseconds
+
+*   deadline for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override in milliseconds, or
+`Infinity` for no cap on the full cycle.
 
 ##### Returns
 
@@ -1726,7 +1970,7 @@ when the echoed data does not match the request.
 
 > `protected` **emit**<`K`>(`eventName`, ...`args`): `boolean`
 
-Defined in: [src/utils/compact-event.ts:179](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L179)
+Defined in: [src/utils/compact-event.ts:179](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/utils/compact-event.ts#L179)
 
 Synchronously invoke all listeners for `eventName`.
 
@@ -1768,7 +2012,7 @@ Arguments passed to each listener.
 
 > `protected` **emitLazy**<`K`>(`eventName`, `payloadFactory`): `boolean`
 
-Defined in: [src/utils/compact-event.ts:265](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L265)
+Defined in: [src/utils/compact-event.ts:265](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/utils/compact-event.ts#L265)
 
 Emit a single-argument event, but only compute the payload if listeners
 are registered.
@@ -1811,9 +2055,9 @@ Factory called once when at least one listener exists.
 
 #### Call Signature
 
-> **maskWriteRegister**(`unit`, `address`, `andMask`, `orMask`, `timeout?`): `Promise`<`void`>
+> **maskWriteRegister**(`unit`, `address`, `andMask`, `orMask`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1430](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1430)
+Defined in: [src/master/master.ts:1679](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1679)
 
 FC 22 — Mask Write Register (V1.1b3 §6.16). Atomically updates one
 holding register: `result = (current AND andMask) OR (orMask AND NOT andMask)`.
@@ -1844,11 +2088,19 @@ Zero-based register address (0..0xFFFF).
 
 16-bit OR mask (0..0xFFFF).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1863,9 +2115,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **maskWriteRegister**(`unit`, `address`, `andMask`, `orMask`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<{ `andMask`: `number`; `orMask`: `number`; }>>
+> **maskWriteRegister**(`unit`, `address`, `andMask`, `orMask`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<{ `andMask`: `number`; `orMask`: `number`; }>>
 
-Defined in: [src/master/master.ts:1431](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1431)
+Defined in: [src/master/master.ts:1687](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1687)
 
 FC 22 — Mask Write Register (V1.1b3 §6.16). Atomically updates one
 holding register: `result = (current AND andMask) OR (orMask AND NOT andMask)`.
@@ -1896,11 +2148,19 @@ Zero-based register address (0..0xFFFF).
 
 16-bit OR mask (0..0xFFFF).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -1919,7 +2179,7 @@ Same as [readCoils](#readcoils).
 
 > **off**<`K`>(`eventName`, `listener`): `this`
 
-Defined in: [src/utils/compact-event.ts:139](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L139)
+Defined in: [src/utils/compact-event.ts:139](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/utils/compact-event.ts#L139)
 
 Remove a previously registered listener for `eventName`.
 
@@ -1961,7 +2221,7 @@ Listener reference to remove.
 
 > **on**<`K`>(`eventName`, `listener`): `this`
 
-Defined in: [src/utils/compact-event.ts:101](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L101)
+Defined in: [src/utils/compact-event.ts:101](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/utils/compact-event.ts#L101)
 
 Register a listener for `eventName`.
 
@@ -2003,7 +2263,7 @@ Callback invoked when the event fires.
 
 > **once**<`K`>(`eventName`, `listener`): `this`
 
-Defined in: [src/utils/compact-event.ts:121](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L121)
+Defined in: [src/utils/compact-event.ts:121](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/utils/compact-event.ts#L121)
 
 Register a one-time listener for `eventName`.
 
@@ -2047,9 +2307,9 @@ Callback invoked when the event fires.
 
 #### Call Signature
 
-> **readAndWriteMultipleRegisters**(`unit`, `read`, `write`, `timeout?`): `Promise`<`void`>
+> **readAndWriteMultipleRegisters**(`unit`, `read`, `write`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1497](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1497)
+Defined in: [src/master/master.ts:1758](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1758)
 
 FC 23 — Read/Write Multiple Registers (V1.1b3 §6.17). Atomically
 performs a write-then-read against two register windows in one frame.
@@ -2087,11 +2347,19 @@ Write window: `{ address, value }` where `value` is an
 
 `ArrayLike`<`number`>
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2106,9 +2374,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **readAndWriteMultipleRegisters**<`T`>(`unit`, `read`, `write`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
+> **readAndWriteMultipleRegisters**<`T`>(`unit`, `read`, `write`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
 
-Defined in: [src/master/master.ts:1503](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1503)
+Defined in: [src/master/master.ts:1765](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1765)
 
 FC 23 — Read/Write Multiple Registers (V1.1b3 §6.17). Atomically
 performs a write-then-read against two register windows in one frame.
@@ -2152,11 +2420,19 @@ Write window: `{ address, value }` where `value` is an
 
 `T`
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2175,9 +2451,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **readCoils**(`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>
+> **readCoils**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:875](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L875)
+Defined in: [src/master/master.ts:998](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L998)
 
 FC 1 — Read Coils (V1.1b3 §6.1). Reads `length` discrete coil values
 starting at `address`.
@@ -2203,12 +2479,20 @@ Zero-based coil starting address (0..0xFFFF).
 
 Number of coils to read (1..2000 per spec).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override in milliseconds; defaults
-to [timeout](#writefc1).
+Per-request response-timeout override in milliseconds;
+defaults to [responseTimeout](#writefc1). Deadline for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override in milliseconds;
+defaults to [totalTimeout](#writefc1). Hard ceiling on the full cycle;
+`Infinity` = no cap.
 
 ##### Returns
 
@@ -2219,14 +2503,15 @@ is a length-`length` `(0 | 1)[]` of 0/1 values.
 
 ##### Throws
 
-`Error('Request timed out')` when no response arrives within `timeout`;
+`Error('Request timed out')` when no response arrives within
+`responseTimeout` (or the full cycle exceeds `totalTimeout` when set);
 typed [ModbusError](Class.ModbusError) when the slave returns an exception response.
 
 #### Call Signature
 
-> **readCoils**(`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>
+> **readCoils**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>
 
-Defined in: [src/master/master.ts:876](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L876)
+Defined in: [src/master/master.ts:999](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L999)
 
 FC 1 — Read Coils (V1.1b3 §6.1). Reads `length` discrete coil values
 starting at `address`.
@@ -2252,12 +2537,20 @@ Zero-based coil starting address (0..0xFFFF).
 
 Number of coils to read (1..2000 per spec).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override in milliseconds; defaults
-to [timeout](#writefc1).
+Per-request response-timeout override in milliseconds;
+defaults to [responseTimeout](#writefc1). Deadline for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override in milliseconds;
+defaults to [totalTimeout](#writefc1). Hard ceiling on the full cycle;
+`Infinity` = no cap.
 
 ##### Returns
 
@@ -2268,7 +2561,8 @@ is a length-`length` `(0 | 1)[]` of 0/1 values.
 
 ##### Throws
 
-`Error('Request timed out')` when no response arrives within `timeout`;
+`Error('Request timed out')` when no response arrives within
+`responseTimeout` (or the full cycle exceeds `totalTimeout` when set);
 typed [ModbusError](Class.ModbusError) when the slave returns an exception response.
 
 ***
@@ -2277,9 +2571,9 @@ typed [ModbusError](Class.ModbusError) when the slave returns an exception respo
 
 #### Call Signature
 
-> **readDeviceIdentification**(`unit`, `readDeviceIDCode`, `objectId`, `timeout?`): `Promise`<`void`>
+> **readDeviceIdentification**(`unit`, `readDeviceIDCode`, `objectId`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1596](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1596)
+Defined in: [src/master/master.ts:1863](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1863)
 
 FC 43 / MEI 14 — Read Device Identification (V1.1b3 §6.21). Queries
 the slave's TLV identification table.
@@ -2312,11 +2606,19 @@ extended; `4` for individual access — see `ReadDeviceIDCode`.
 Starting object id (0..0xFF). For streaming
 reads, the slave returns objects starting from this id.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2335,9 +2637,9 @@ does not match the cumulative TLV body length.
 
 #### Call Signature
 
-> **readDeviceIdentification**(`unit`, `readDeviceIDCode`, `objectId`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`DeviceIdentification`](Interface.DeviceIdentification)>>
+> **readDeviceIdentification**(`unit`, `readDeviceIDCode`, `objectId`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`DeviceIdentification`](Interface.DeviceIdentification)>>
 
-Defined in: [src/master/master.ts:1597](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1597)
+Defined in: [src/master/master.ts:1870](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1870)
 
 FC 43 / MEI 14 — Read Device Identification (V1.1b3 §6.21). Queries
 the slave's TLV identification table.
@@ -2370,11 +2672,19 @@ extended; `4` for individual access — see `ReadDeviceIDCode`.
 Starting object id (0..0xFF). For streaming
 reads, the slave returns objects starting from this id.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2397,9 +2707,9 @@ does not match the cumulative TLV body length.
 
 #### Call Signature
 
-> **readDiscreteInputs**(`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>
+> **readDiscreteInputs**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:894](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L894)
+Defined in: [src/master/master.ts:1032](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1032)
 
 FC 2 — Read Discrete Inputs (V1.1b3 §6.2). Identical request/response
 shape to FC 1, against the read-only discrete-input table.
@@ -2424,11 +2734,19 @@ Zero-based discrete-input starting address (0..0xFFFF).
 
 Number of inputs to read (1..2000).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2442,9 +2760,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **readDiscreteInputs**(`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>
+> **readDiscreteInputs**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>
 
-Defined in: [src/master/master.ts:895](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L895)
+Defined in: [src/master/master.ts:1033](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1033)
 
 FC 2 — Read Discrete Inputs (V1.1b3 §6.2). Identical request/response
 shape to FC 1, against the read-only discrete-input table.
@@ -2469,11 +2787,19 @@ Zero-based discrete-input starting address (0..0xFFFF).
 
 Number of inputs to read (1..2000).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2491,9 +2817,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **readHoldingRegisters**(`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>
+> **readHoldingRegisters**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:984](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L984)
+Defined in: [src/master/master.ts:1135](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1135)
 
 FC 3 — Read Holding Registers (V1.1b3 §6.3). Reads `length` holding
 registers starting at `address`.
@@ -2518,11 +2844,19 @@ Zero-based register starting address (0..0xFFFF).
 
 Number of registers to read (1..125 per spec).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2537,9 +2871,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **readHoldingRegisters**(`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
+> **readHoldingRegisters**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
 
-Defined in: [src/master/master.ts:985](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L985)
+Defined in: [src/master/master.ts:1136](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1136)
 
 FC 3 — Read Holding Registers (V1.1b3 §6.3). Reads `length` holding
 registers starting at `address`.
@@ -2564,11 +2898,19 @@ Zero-based register starting address (0..0xFFFF).
 
 Number of registers to read (1..125 per spec).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2587,9 +2929,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **readInputRegisters**(`unit`, `address`, `length`, `timeout?`): `Promise`<`void`>
+> **readInputRegisters**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1008](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1008)
+Defined in: [src/master/master.ts:1169](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1169)
 
 FC 4 — Read Input Registers (V1.1b3 §6.4). Identical request/response
 shape to FC 3, against the read-only input-register table.
@@ -2614,11 +2956,19 @@ Zero-based register starting address (0..0xFFFF).
 
 Number of registers to read (1..125).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2632,9 +2982,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **readInputRegisters**(`unit`, `address`, `length`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
+> **readInputRegisters**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
 
-Defined in: [src/master/master.ts:1009](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1009)
+Defined in: [src/master/master.ts:1170](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1170)
 
 FC 4 — Read Input Registers (V1.1b3 §6.4). Identical request/response
 shape to FC 3, against the read-only input-register table.
@@ -2659,11 +3009,19 @@ Zero-based register starting address (0..0xFFFF).
 
 Number of registers to read (1..125).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2681,7 +3039,7 @@ Same as [readCoils](#readcoils).
 
 > **removeAllCustomFunctionCodes**(): `void`
 
-Defined in: [src/master/master.ts:1773](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1773)
+Defined in: [src/master/master.ts:2066](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L2066)
 
 Remove all custom function codes registered on this master.
 
@@ -2695,7 +3053,7 @@ Remove all custom function codes registered on this master.
 
 > **removeAllListeners**(`event?`): `this`
 
-Defined in: [src/utils/compact-event.ts:162](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/utils/compact-event.ts#L162)
+Defined in: [src/utils/compact-event.ts:162](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/utils/compact-event.ts#L162)
 
 Remove all listeners for a specific event, or for all events.
 
@@ -2723,7 +3081,7 @@ Optional event name. When omitted, every listener is cleared.
 
 > **removeCustomFunctionCode**(`fc`): `void`
 
-Defined in: [src/master/master.ts:1768](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1768)
+Defined in: [src/master/master.ts:2061](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L2061)
 
 Unregister a previously added custom function code.
 
@@ -2745,9 +3103,9 @@ Function code byte to remove.
 
 #### Call Signature
 
-> **reportServerId**(`unit`, `serverIdLength?`, `timeout?`): `Promise`<`void`>
+> **reportServerId**(`unit`, `serverIdLength?`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1373](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1373)
+Defined in: [src/master/master.ts:1609](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1609)
 
 FC 17 — Report Server ID (V1.1b3 §6.13). Queries the slave for its
 vendor-specific identification block.
@@ -2769,11 +3127,19 @@ Number of bytes the slave is expected to use for
 `additionalData` so legacy multi-byte server IDs can be parsed
 without losing the trailing payload.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2790,9 +3156,9 @@ disagrees with the actual response length.
 
 #### Call Signature
 
-> **reportServerId**(`unit`, `serverIdLength?`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`ServerId`](Interface.ServerId)>>
+> **reportServerId**(`unit`, `serverIdLength?`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`ServerId`](Interface.ServerId)>>
 
-Defined in: [src/master/master.ts:1374](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1374)
+Defined in: [src/master/master.ts:1610](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1610)
 
 FC 17 — Report Server ID (V1.1b3 §6.13). Queries the slave for its
 vendor-specific identification block.
@@ -2814,11 +3180,19 @@ Number of bytes the slave is expected to use for
 `additionalData` so legacy multi-byte server IDs can be parsed
 without losing the trailing payload.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2839,9 +3213,9 @@ disagrees with the actual response length.
 
 #### Call Signature
 
-> **sendCustomFC**(`unit`, `fc`, `data`, `timeout?`): `Promise`<`void`>
+> **sendCustomFC**(`unit`, `fc`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1705](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1705)
+Defined in: [src/master/master.ts:1992](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1992)
 
 Issue a request against a custom (non-standard) function code.
 
@@ -2871,11 +3245,19 @@ Request PDU payload (bytes after FC, before checksum).
 Accepts a `Buffer` for arbitrary bytes, or a `number[]` for a
 word-oriented payload that will be encoded big-endian.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2886,14 +3268,15 @@ no checksum) — caller is responsible for parsing the body.
 
 ##### Throws
 
-`Error('Request timed out')` when no response arrives within `timeout`;
-typed [ModbusError](Class.ModbusError) when the slave returns an exception response.
+`Error('Request timed out')` when no response arrives within `responseTimeout`
+(or the full cycle exceeds `totalTimeout` when set); typed [ModbusError](Class.ModbusError) when
+the slave returns an exception response.
 
 #### Call Signature
 
-> **sendCustomFC**(`unit`, `fc`, `data`, `timeout?`): `Promise`<`Buffer`<`ArrayBufferLike`>>
+> **sendCustomFC**(`unit`, `fc`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<`Buffer`<`ArrayBufferLike`>>
 
-Defined in: [src/master/master.ts:1706](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1706)
+Defined in: [src/master/master.ts:1993](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1993)
 
 Issue a request against a custom (non-standard) function code.
 
@@ -2923,11 +3306,19 @@ Request PDU payload (bytes after FC, before checksum).
 Accepts a `Buffer` for arbitrary bytes, or a `number[]` for a
 word-oriented payload that will be encoded big-endian.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -2938,8 +3329,9 @@ no checksum) — caller is responsible for parsing the body.
 
 ##### Throws
 
-`Error('Request timed out')` when no response arrives within `timeout`;
-typed [ModbusError](Class.ModbusError) when the slave returns an exception response.
+`Error('Request timed out')` when no response arrives within `responseTimeout`
+(or the full cycle exceeds `totalTimeout` when set); typed [ModbusError](Class.ModbusError) when
+the slave returns an exception response.
 
 ***
 
@@ -2947,7 +3339,7 @@ typed [ModbusError](Class.ModbusError) when the slave returns an exception respo
 
 > **setAccessAuthorizer**(`authorizer`): `void`
 
-Defined in: [src/master/master.ts:1801](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1801)
+Defined in: [src/master/master.ts:2094](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L2094)
 
 Install an access-control policy on the master.
 
@@ -2991,9 +3383,9 @@ master.setAccessAuthorizer({
 
 #### Call Signature
 
-> **writeMultipleCoils**(`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>
+> **writeMultipleCoils**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1194](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1194)
+Defined in: [src/master/master.ts:1408](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1408)
 
 FC 15 — Write Multiple Coils (V1.1b3 §6.11). Writes a contiguous block
 of coil values starting at `address`.
@@ -3023,11 +3415,19 @@ Zero-based coil starting address (0..0xFFFF).
 Coil values to write — `ArrayLike<0 | 1>` where element `i`
 is `0` (OFF) or `1` (ON). Length must be 1..1968 per spec.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -3042,9 +3442,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **writeMultipleCoils**<`T`>(`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>
+> **writeMultipleCoils**<`T`>(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>
 
-Defined in: [src/master/master.ts:1195](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1195)
+Defined in: [src/master/master.ts:1415](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1415)
 
 FC 15 — Write Multiple Coils (V1.1b3 §6.11). Writes a contiguous block
 of coil values starting at `address`.
@@ -3080,11 +3480,19 @@ Zero-based coil starting address (0..0xFFFF).
 Coil values to write — `ArrayLike<0 | 1>` where element `i`
 is `0` (OFF) or `1` (ON). Length must be 1..1968 per spec.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -3103,9 +3511,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **writeMultipleRegisters**(`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>
+> **writeMultipleRegisters**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1298](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1298)
+Defined in: [src/master/master.ts:1523](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1523)
 
 FC 16 — Write Multiple Registers (V1.1b3 §6.12). Writes a contiguous
 block of 16-bit holding-register values starting at `address`.
@@ -3131,11 +3539,19 @@ Zero-based register starting address (0..0xFFFF).
 Register values to write as an `ArrayLike<number>` (each
 element is a 16-bit word, 0..0xFFFF). Length must be 1..123 per spec.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -3150,9 +3566,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **writeMultipleRegisters**<`T`>(`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>
+> **writeMultipleRegisters**<`T`>(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>
 
-Defined in: [src/master/master.ts:1299](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1299)
+Defined in: [src/master/master.ts:1530](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1530)
 
 FC 16 — Write Multiple Registers (V1.1b3 §6.12). Writes a contiguous
 block of 16-bit holding-register values starting at `address`.
@@ -3184,11 +3600,19 @@ Zero-based register starting address (0..0xFFFF).
 Register values to write as an `ArrayLike<number>` (each
 element is a 16-bit word, 0..0xFFFF). Length must be 1..123 per spec.
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -3207,9 +3631,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **writeSingleCoil**(`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>
+> **writeSingleCoil**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1032](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1032)
+Defined in: [src/master/master.ts:1203](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1203)
 
 FC 5 — Write Single Coil (V1.1b3 §6.5). Sets a single coil to ON / OFF.
 
@@ -3234,11 +3658,19 @@ Zero-based coil address (0..0xFFFF).
 Coil state — `0` for OFF (`0x0000` on the wire) or `1` for
 ON (`0xFF00`).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -3252,9 +3684,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **writeSingleCoil**(`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`0` | `1`>>
+> **writeSingleCoil**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`0` | `1`>>
 
-Defined in: [src/master/master.ts:1033](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1033)
+Defined in: [src/master/master.ts:1204](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1204)
 
 FC 5 — Write Single Coil (V1.1b3 §6.5). Sets a single coil to ON / OFF.
 
@@ -3279,11 +3711,19 @@ Zero-based coil address (0..0xFFFF).
 Coil state — `0` for OFF (`0x0000` on the wire) or `1` for
 ON (`0xFF00`).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -3301,9 +3741,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **writeSingleRegister**(`unit`, `address`, `value`, `timeout?`): `Promise`<`void`>
+> **writeSingleRegister**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1084](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1084)
+Defined in: [src/master/master.ts:1270](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1270)
 
 FC 6 — Write Single Register (V1.1b3 §6.6). Writes one 16-bit value
 into the holding-register table.
@@ -3328,11 +3768,19 @@ Zero-based register address (0..0xFFFF).
 
 Big-endian 16-bit value to write (0..0xFFFF).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 
@@ -3346,9 +3794,9 @@ Same as [readCoils](#readcoils).
 
 #### Call Signature
 
-> **writeSingleRegister**(`unit`, `address`, `value`, `timeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>
+> **writeSingleRegister**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>
 
-Defined in: [src/master/master.ts:1085](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/master/master.ts#L1085)
+Defined in: [src/master/master.ts:1271](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/master/master.ts#L1271)
 
 FC 6 — Write Single Register (V1.1b3 §6.6). Writes one 16-bit value
 into the holding-register table.
@@ -3373,11 +3821,19 @@ Zero-based register address (0..0xFFFF).
 
 Big-endian 16-bit value to write (0..0xFFFF).
 
-###### timeout?
+###### responseTimeout?
 
 `number`
 
-Per-request timeout override (ms).
+Per-request response-timeout override (ms) - deadline
+for the first response byte.
+
+###### totalTimeout?
+
+`number`
+
+Per-request total-timeout override (ms), or `Infinity`
+for no cap on the full cycle; omit to inherit the instance default.
 
 ##### Returns
 

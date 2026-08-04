@@ -1,6 +1,6 @@
 # Interface: ModbusSlaveOptions\<P>
 
-Defined in: [src/slave/slave.ts:73](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L73)
+Defined in: [src/slave/slave.ts:73](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/slave.ts#L73)
 
 Construction-time configuration for [ModbusSlave](Class.ModbusSlave).
 
@@ -21,7 +21,7 @@ Transport protocol literal — `'TCP'`, `'RTU'`, or `'ASCII'`.
 
 > `optional` **enableWriteRangeLock?**: `boolean`
 
-Defined in: [src/slave/slave.ts:96](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L96)
+Defined in: [src/slave/slave.ts:96](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/slave.ts#L96)
 
 When `queueStrategy` is `'concurrent'`, serialize concurrent write
 requests (FC05/06/15/16) whose address ranges overlap on the same unit.
@@ -40,7 +40,7 @@ true
 
 > **pipelineAdapter**: [`AbstractPipelineAdapter`](Interface.AbstractPipelineAdapter)
 
-Defined in: [src/slave/slave.ts:74](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L74)
+Defined in: [src/slave/slave.ts:74](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/slave.ts#L74)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [src/slave/slave.ts:74](https://github.com/xiejay97/njs-modbus/blob/
 
 > **protocol**: `P` *extends* `"TCP"` ? `object` : `P` *extends* `"RTU"` ? `object` : `object`
 
-Defined in: [src/slave/slave.ts:75](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L75)
+Defined in: [src/slave/slave.ts:75](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/slave.ts#L75)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [src/slave/slave.ts:75](https://github.com/xiejay97/njs-modbus/blob/
 
 > `optional` **queueStrategy?**: `P` *extends* `"TCP"` ? [`ModbusQueueStrategy`](TypeAlias.ModbusQueueStrategy) : `"fifo"` | `"drop-stale"` | `"deduplicate"`
 
-Defined in: [src/slave/slave.ts:88](https://github.com/xiejay97/njs-modbus/blob/2d71b71e9af894782e9304983d8eddf4daa9501a/src/slave/slave.ts#L88)
+Defined in: [src/slave/slave.ts:88](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/slave.ts#L88)
 
 Modbus ADU queue processing strategy.
 Controls pruning, deduplication, and scheduling behavior when new frames arrive.
