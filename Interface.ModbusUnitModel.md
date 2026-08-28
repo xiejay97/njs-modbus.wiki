@@ -1,6 +1,6 @@
 # Interface: ModbusUnitModel
 
-Defined in: [src/slave/types.ts:68](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L68)
+Defined in: [src/slave/types.ts:68](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L68)
 
 Unit model contract implemented by user code and registered with
 [ModbusSlave.addUnit](Class.ModbusSlave#addunit).
@@ -16,7 +16,7 @@ and encodes the response. Handlers should follow the callback convention
 
 > `optional` **diagnosticsReturnQueryData?**: (`data`, `callback`) => `void`
 
-Defined in: [src/slave/types.ts:195](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L195)
+Defined in: [src/slave/types.ts:195](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L195)
 
 FC 8 / Sub-function 0x0000 — Diagnostics: Return Query Data.
 
@@ -48,7 +48,7 @@ Invoked with `[null]` on success or `[errorCode]` on failure.
 
 > `optional` **maskWriteRegister?**: (`address`, `andMask`, `orMask`, `callback`) => `void`
 
-Defined in: [src/slave/types.ts:181](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L181)
+Defined in: [src/slave/types.ts:181](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L181)
 
 FC 22 — Mask Write Register.
 
@@ -88,7 +88,7 @@ Invoked with `[null]` on success or `[errorCode]` on failure.
 
 > `optional` **readCoils?**: (`address`, `length`, `callback`) => `void`
 
-Defined in: [src/slave/types.ts:104](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L104)
+Defined in: [src/slave/types.ts:104](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L104)
 
 FC 1 — Read Coils.
 
@@ -124,7 +124,7 @@ Invoked with `[null, values]` on success or
 
 > `optional` **readDeviceIdentification?**: (`callback`) => `void`
 
-Defined in: [src/slave/types.ts:215](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L215)
+Defined in: [src/slave/types.ts:215](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L215)
 
 FC 43 / MEI 14 — Read Device Identification.
 
@@ -151,7 +151,7 @@ Invoked with `[null, objects]` on success or
 
 > `optional` **readDiscreteInputs?**: (`address`, `length`, `callback`) => `void`
 
-Defined in: [src/slave/types.ts:89](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L89)
+Defined in: [src/slave/types.ts:89](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L89)
 
 FC 2 — Read Discrete Inputs.
 
@@ -187,7 +187,7 @@ Invoked with `[null, values]` on success or
 
 > `optional` **readHoldingRegisters?**: (`address`, `length`, `callback`) => `void`
 
-Defined in: [src/slave/types.ts:152](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L152)
+Defined in: [src/slave/types.ts:152](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L152)
 
 FC 3 — Read Holding Registers.
 
@@ -223,7 +223,7 @@ of 16-bit words (e.g. `number[]`, `Uint16Array`, `Buffer`).
 
 > `optional` **readInputRegisters?**: (`address`, `length`, `callback`) => `void`
 
-Defined in: [src/slave/types.ts:137](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L137)
+Defined in: [src/slave/types.ts:137](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L137)
 
 FC 4 — Read Input Registers.
 
@@ -259,7 +259,7 @@ of 16-bit words (e.g. `number[]`, `Uint16Array`, `Buffer`).
 
 > `optional` **reportServerId?**: (`callback`) => `void`
 
-Defined in: [src/slave/types.ts:203](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L203)
+Defined in: [src/slave/types.ts:203](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L203)
 
 FC 17 — Report Server ID.
 
@@ -282,7 +282,7 @@ Invoked with `[null, serverId]` on success or
 
 > `optional` **unit?**: `number`
 
-Defined in: [src/slave/types.ts:76](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L76)
+Defined in: [src/slave/types.ts:76](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L76)
 
 Unit identifier this model claims.
 
@@ -296,7 +296,7 @@ instance hosts multiple unit IDs.
 
 > `optional` **writeMultipleCoils?**: (`address`, `value`, `callback`) => `void`
 
-Defined in: [src/slave/types.ts:122](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L122)
+Defined in: [src/slave/types.ts:122](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L122)
 
 FC 15 — Write Multiple Coils.
 
@@ -330,7 +330,7 @@ Invoked with `[null]` on success or `[errorCode]` on failure.
 
 > `optional` **writeMultipleRegisters?**: (`address`, `value`, `callback`) => `void`
 
-Defined in: [src/slave/types.ts:171](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L171)
+Defined in: [src/slave/types.ts:171](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L171)
 
 FC 16 — Write Multiple Registers.
 
@@ -365,7 +365,7 @@ Invoked with `[null]` on success or `[errorCode]` on failure.
 
 > `optional` **writeSingleCoil?**: (`address`, `value`, `callback`) => `void`
 
-Defined in: [src/slave/types.ts:113](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L113)
+Defined in: [src/slave/types.ts:113](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L113)
 
 FC 5 — Write Single Coil.
 
@@ -399,7 +399,7 @@ Invoked with `[null]` on success or `[errorCode]` on failure.
 
 > `optional` **writeSingleRegister?**: (`address`, `value`, `callback`) => `void`
 
-Defined in: [src/slave/types.ts:161](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/slave/types.ts#L161)
+Defined in: [src/slave/types.ts:161](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/slave/types.ts#L161)
 
 FC 6 — Write Single Register.
 

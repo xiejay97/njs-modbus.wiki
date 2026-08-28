@@ -2,7 +2,7 @@
 
 > **FrameErrorEventType** = `"hex_character_invalid"` | `"lrc_check_failed"` | `"frame_too_long"` | `"frame_length_insufficient"` | `"frame_length_invalid"` | `"t3.5_timeout"` | `"t1.5_timeout"` | `"protocol_id_invalid"`
 
-Defined in: [src/layers/protocol/types.ts:20](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/types.ts#L20)
+Defined in: [src/layers/protocol/types.ts:20](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/types.ts#L20)
 
 Discriminant for [FrameErrorEvent](Interface.FrameErrorEvent) describing why a frame was rejected by
 a protocol framing layer.

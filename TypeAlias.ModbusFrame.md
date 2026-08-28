@@ -2,7 +2,7 @@
 
 > **ModbusFrame** = [`ApplicationDataUnit`](Interface.ApplicationDataUnit) & `object`
 
-Defined in: [src/types.ts:58](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/types.ts#L58)
+Defined in: [src/types.ts:58](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L58)
 
 A parsed Modbus frame as emitted by the framing layer.
 

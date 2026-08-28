@@ -1,6 +1,6 @@
 # Class: RtuProtocolLayer
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:133](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/rtu-protocol-layer.ts#L133)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:133](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/rtu-protocol-layer.ts#L133)
 
 Modbus RTU protocol framing layer.
 
@@ -20,7 +20,7 @@ predicted without a sliding-window CRC fallback.
 
 > **new RtuProtocolLayer**(`role`, `options?`): `RtuProtocolLayer`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:206](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/rtu-protocol-layer.ts#L206)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:206](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/rtu-protocol-layer.ts#L206)
 
 #### Parameters
 
@@ -57,7 +57,7 @@ When `t3.5` is configured to be less than `t1.5`.
 
 > **addCustomFunctionCode**: (`cfc`) => `void`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:154](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/rtu-protocol-layer.ts#L154)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:154](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/rtu-protocol-layer.ts#L154)
 
 Register a custom function code for RTU framing.
 
@@ -91,7 +91,7 @@ When `cfc.fc` is not an integer in `0..255`.
 
 > **customFunctionCodes**: ([`CustomFunctionCode`](Interface.CustomFunctionCode) & `object` | `undefined`)\[]
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:141](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/rtu-protocol-layer.ts#L141)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:141](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/rtu-protocol-layer.ts#L141)
 
 Registry of RTU custom function codes.
 
@@ -109,7 +109,7 @@ predict the total frame length from leading bytes.
 
 > `optional` **onFrame?**: (`frame`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:50](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/abstract-protocol-layer.ts#L50)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:50](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/abstract-protocol-layer.ts#L50)
 
 Callback invoked when a complete, valid frame is decoded. Receives the frame eagerly.
 
@@ -133,7 +133,7 @@ Callback invoked when a complete, valid frame is decoded. Receives the frame eag
 
 > `optional` **onFrameError?**: (`event`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:54](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/abstract-protocol-layer.ts#L54)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:54](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/abstract-protocol-layer.ts#L54)
 
 Callback invoked when a malformed or incomplete frame is discarded. Receives the event eagerly.
 
@@ -157,7 +157,7 @@ Callback invoked when a malformed or incomplete frame is discarded. Receives the
 
 > `optional` **onFrameErrorLazy?**: (`lazy`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:56](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/abstract-protocol-layer.ts#L56)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:56](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/abstract-protocol-layer.ts#L56)
 
 Callback invoked when a malformed or incomplete frame is discarded. Receives a lazy producer.
 
@@ -181,7 +181,7 @@ Callback invoked when a malformed or incomplete frame is discarded. Receives a l
 
 > `optional` **onFrameLazy?**: (`lazy`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:52](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/abstract-protocol-layer.ts#L52)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:52](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/abstract-protocol-layer.ts#L52)
 
 Callback invoked when a complete, valid frame is decoded. Receives a lazy producer.
 
@@ -205,7 +205,7 @@ Callback invoked when a complete, valid frame is decoded. Receives a lazy produc
 
 > `optional` **onTransactionId?**: (`transactionId`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:79](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/abstract-protocol-layer.ts#L79)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:79](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/abstract-protocol-layer.ts#L79)
 
 Callback invoked when the framing layer has parsed enough of a new inbound
 frame to identify the request it answers.
@@ -248,7 +248,7 @@ MBAP transaction id parsed from the inbound header.
 
 > `readonly` **PROTOCOL**: `"RTU"`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:180](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/rtu-protocol-layer.ts#L180)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:180](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/rtu-protocol-layer.ts#L180)
 
 Always `'RTU'` for this implementation.
 
@@ -262,7 +262,7 @@ Always `'RTU'` for this implementation.
 
 > **removeCustomFunctionCode**: (`fc`) => `void`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:166](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/rtu-protocol-layer.ts#L166)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:166](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/rtu-protocol-layer.ts#L166)
 
 Remove a previously registered custom function code.
 
@@ -290,7 +290,7 @@ Function code byte (0..255) to deregister.
 
 > `readonly` **ROLE**: `"MASTER"` | `"SLAVE"`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:182](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/rtu-protocol-layer.ts#L182)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:182](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/rtu-protocol-layer.ts#L182)
 
 Role of the owning stack — `'MASTER'` or `'SLAVE'`.
 
@@ -304,7 +304,7 @@ Role of the owning stack — `'MASTER'` or `'SLAVE'`.
 
 > **decode**(`data`): `void`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:307](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/rtu-protocol-layer.ts#L307)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:307](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/rtu-protocol-layer.ts#L307)
 
 Decode incoming RTU bytes into ADU `frame` events.
 
@@ -345,7 +345,7 @@ Hot Path: Strictly Inline. Do not refactor into sub-routines.
 
 > **encode**(`unit`, `fc`, `data`, `transaction?`): `Buffer`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:707](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/rtu-protocol-layer.ts#L707)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:707](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/rtu-protocol-layer.ts#L707)
 
 Encode a unit/FC/payload tuple into a complete Modbus RTU frame.
 
@@ -395,7 +395,7 @@ Hot Path: Strictly Inline. Do not refactor into sub-routines.
 
 > **flush**(): `void`
 
-Defined in: [src/layers/protocol/rtu-protocol-layer.ts:279](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/layers/protocol/rtu-protocol-layer.ts#L279)
+Defined in: [src/layers/protocol/rtu-protocol-layer.ts:279](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/rtu-protocol-layer.ts#L279)
 
 Reset the framing FSM — drop residual bytes, expected-length pin, and
 any pending silence safety timer. Used by the master/slave after

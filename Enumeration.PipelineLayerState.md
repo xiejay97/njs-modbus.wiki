@@ -1,6 +1,6 @@
 # Enumeration: PipelineLayerState
 
-Defined in: [src/plugins/vars.ts:29](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/plugins/vars.ts#L29)
+Defined in: [src/plugins/vars.ts:29](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/vars.ts#L29)
 
 Lifecycle states of a pipeline layer (a single connection / stream).
 
@@ -10,7 +10,7 @@ Lifecycle states of a pipeline layer (a single connection / stream).
 
 > **CONNECTED**: `"connected"`
 
-Defined in: [src/plugins/vars.ts:30](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/plugins/vars.ts#L30)
+Defined in: [src/plugins/vars.ts:30](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/vars.ts#L30)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [src/plugins/vars.ts:30](https://github.com/xiejay97/njs-modbus/blob
 
 > **DESTROYED**: `"destroyed"`
 
-Defined in: [src/plugins/vars.ts:32](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/plugins/vars.ts#L32)
+Defined in: [src/plugins/vars.ts:32](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/vars.ts#L32)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [src/plugins/vars.ts:32](https://github.com/xiejay97/njs-modbus/blob
 
 > **DESTROYING**: `"destroying"`
 
-Defined in: [src/plugins/vars.ts:31](https://github.com/xiejay97/njs-modbus/blob/130ab1bf79c74825e7ec0401d89526ad2cb428bb/src/plugins/vars.ts#L31)
+Defined in: [src/plugins/vars.ts:31](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/vars.ts#L31)
