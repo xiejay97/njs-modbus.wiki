@@ -1,6 +1,6 @@
 # Interface: ApplicationDataUnit
 
-Defined in: [src/types.ts:27](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L27)
+Defined in: [src/types.ts:27](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L27)
 
 Modbus Application Data Unit (ADU) — the protocol-agnostic, transport-stripped
 representation passed between the application layer and the master/slave
@@ -16,7 +16,7 @@ emit a normalized ADU; the inverse path encodes the ADU back onto the wire.
 
 > **data**: `Buffer`
 
-Defined in: [src/types.ts:48](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L48)
+Defined in: [src/types.ts:48](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L48)
 
 PDU payload — bytes after the function code and before the transport
 checksum (i.e. neither CRC16 nor LRC nor MBAP header is included here).
@@ -27,7 +27,7 @@ checksum (i.e. neither CRC16 nor LRC nor MBAP header is included here).
 
 > **fc**: `number`
 
-Defined in: [src/types.ts:42](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L42)
+Defined in: [src/types.ts:42](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L42)
 
 Modbus function code (1 byte, 0..255; bit 0x80 reserved for exceptions).
 
@@ -37,7 +37,7 @@ Modbus function code (1 byte, 0..255; bit 0x80 reserved for exceptions).
 
 > `optional` **transaction?**: `number`
 
-Defined in: [src/types.ts:32](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L32)
+Defined in: [src/types.ts:32](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L32)
 
 MBAP transaction identifier (TCP only). Set on TCP, undefined on RTU/ASCII.
 16-bit unsigned, big-endian on the wire (per Modbus Messaging on TCP/IP §3.1).
@@ -48,6 +48,6 @@ MBAP transaction identifier (TCP only). Set on TCP, undefined on RTU/ASCII.
 
 > **unit**: `number`
 
-Defined in: [src/types.ts:37](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L37)
+Defined in: [src/types.ts:37](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L37)
 
 Unit / slave address byte (0..247 per spec; 0 = broadcast, 248..255 reserved).

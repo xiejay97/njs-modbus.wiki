@@ -1,6 +1,6 @@
 # Class: TcpPipelineLayer
 
-Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:29](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/tcp/tcp-pipeline-layer.ts#L29)
+Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:29](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/tcp/tcp-pipeline-layer.ts#L29)
 
 TCP pipeline layer backed by a `node:net` `Socket`.
 
@@ -18,7 +18,7 @@ specified milliseconds with no received data.
 
 > **new TcpPipelineLayer**(`physicalLayer`, `socket`, `idleTimeout?`): `TcpPipelineLayer`
 
-Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:59](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/tcp/tcp-pipeline-layer.ts#L59)
+Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:59](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/tcp/tcp-pipeline-layer.ts#L59)
 
 #### Parameters
 
@@ -115,7 +115,7 @@ regular `'error'` listener is installed.
 
 > **get** **physicalLayer**(): [`AbstractPhysicalLayer`](Class.AbstractPhysicalLayer)
 
-Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:44](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/tcp/tcp-pipeline-layer.ts#L44)
+Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:44](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/tcp/tcp-pipeline-layer.ts#L44)
 
 Parent physical layer that created this pipeline.
 
@@ -131,7 +131,7 @@ Parent physical layer that created this pipeline.
 
 > **get** **socket**(): `Socket`
 
-Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:49](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/tcp/tcp-pipeline-layer.ts#L49)
+Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:49](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/tcp/tcp-pipeline-layer.ts#L49)
 
 Underlying `Socket` instance.
 
@@ -147,7 +147,7 @@ Underlying `Socket` instance.
 
 > **get** **state**(): [`PipelineLayerState`](Enumeration.PipelineLayerState)
 
-Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:39](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/tcp/tcp-pipeline-layer.ts#L39)
+Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:39](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/tcp/tcp-pipeline-layer.ts#L39)
 
 Current lifecycle state of this pipeline.
 
@@ -241,7 +241,7 @@ v0.1.26
 
 > **destroy**(`cb?`): `void`
 
-Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:151](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/tcp/tcp-pipeline-layer.ts#L151)
+Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:151](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/tcp/tcp-pipeline-layer.ts#L151)
 
 Destroy the underlying socket and tear down the pipeline.
 
@@ -1000,7 +1000,7 @@ v0.3.5
 
 > **write**(`data`, `cb?`): `void`
 
-Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:130](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/tcp/tcp-pipeline-layer.ts#L130)
+Defined in: [src/plugins/tcp/tcp-pipeline-layer.ts:130](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/tcp/tcp-pipeline-layer.ts#L130)
 
 Write a frame to the TCP socket.
 

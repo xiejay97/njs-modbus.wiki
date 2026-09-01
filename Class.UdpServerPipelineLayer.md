@@ -1,6 +1,6 @@
 # Class: UdpServerPipelineLayer
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:33](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-server-physical-layer.ts#L33)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:33](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-server-physical-layer.ts#L33)
 
 UDP server-side pipeline layer representing one remote peer.
 
@@ -17,7 +17,7 @@ destroyed automatically after `idleTimeout` ms with no traffic.
 
 > **new UdpServerPipelineLayer**(`physicalLayer`, `socket`, `remote`, `idleTimeout`, `messageEventDelegation`): `UdpServerPipelineLayer`
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:69](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-server-physical-layer.ts#L69)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:69](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-server-physical-layer.ts#L69)
 
 #### Parameters
 
@@ -131,7 +131,7 @@ regular `'error'` listener is installed.
 
 > **get** **physicalLayer**(): [`AbstractPhysicalLayer`](Class.AbstractPhysicalLayer)
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:48](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-server-physical-layer.ts#L48)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:48](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-server-physical-layer.ts#L48)
 
 Parent physical layer that created this pipeline.
 
@@ -147,7 +147,7 @@ Parent physical layer that created this pipeline.
 
 > **get** **remote**(): `RemoteInfo`
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:58](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-server-physical-layer.ts#L58)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:58](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-server-physical-layer.ts#L58)
 
 Remote peer address information.
 
@@ -163,7 +163,7 @@ Remote peer address information.
 
 > **get** **socket**(): `Socket`
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:53](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-server-physical-layer.ts#L53)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:53](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-server-physical-layer.ts#L53)
 
 Underlying shared UDP `Socket` instance.
 
@@ -179,7 +179,7 @@ Underlying shared UDP `Socket` instance.
 
 > **get** **state**(): [`PipelineLayerState`](Enumeration.PipelineLayerState)
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:43](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-server-physical-layer.ts#L43)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:43](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-server-physical-layer.ts#L43)
 
 Current lifecycle state of this pipeline.
 
@@ -273,7 +273,7 @@ v0.1.26
 
 > **destroy**(`cb?`): `void`
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:141](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-server-physical-layer.ts#L141)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:141](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-server-physical-layer.ts#L141)
 
 Tear down this peer pipeline and stop the idle timer.
 
@@ -1032,7 +1032,7 @@ v0.3.5
 
 > **write**(`data`, `cb?`): `void`
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:120](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-server-physical-layer.ts#L120)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:120](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-server-physical-layer.ts#L120)
 
 Send a frame to the remote peer.
 

@@ -1,6 +1,6 @@
 # Class: SerialPhysicalLayer
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:258](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/serial/serial-physical-layer.ts#L258)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:258](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/serial/serial-physical-layer.ts#L258)
 
 Serial physical layer that opens a `node-serialport` port and emits a
 single [SerialPipelineLayer](Class.SerialPipelineLayer) on `connect`.
@@ -15,7 +15,7 @@ single [SerialPipelineLayer](Class.SerialPipelineLayer) on `connect`.
 
 > **new SerialPhysicalLayer**(`options`): `SerialPhysicalLayer`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:294](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/serial/serial-physical-layer.ts#L294)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:294](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/serial/serial-physical-layer.ts#L294)
 
 #### Parameters
 
@@ -99,7 +99,7 @@ regular `'error'` listener is installed.
 
 > **get** **baudRate**(): `number`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:287](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/serial/serial-physical-layer.ts#L287)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:287](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/serial/serial-physical-layer.ts#L287)
 
 Configured baud rate.
 
@@ -115,7 +115,7 @@ Configured baud rate.
 
 > **get** **path**(): `string`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:282](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/serial/serial-physical-layer.ts#L282)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:282](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/serial/serial-physical-layer.ts#L282)
 
 System path of the serial port (e.g., `/dev/ttyUSB0`).
 
@@ -131,7 +131,7 @@ System path of the serial port (e.g., `/dev/ttyUSB0`).
 
 > **get** **serialport**(): `SerialPort`<`any`> | `null`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:277](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/serial/serial-physical-layer.ts#L277)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:277](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/serial/serial-physical-layer.ts#L277)
 
 Underlying `SerialPort` instance when open, otherwise `null`.
 
@@ -147,7 +147,7 @@ Underlying `SerialPort` instance when open, otherwise `null`.
 
 > **get** **state**(): [`PhysicalLayerState`](Enumeration.PhysicalLayerState)
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:272](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/serial/serial-physical-layer.ts#L272)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:272](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/serial/serial-physical-layer.ts#L272)
 
 Current lifecycle state of this physical layer.
 
@@ -241,7 +241,7 @@ v0.1.26
 
 > **close**(`cb?`): `void`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:385](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/serial/serial-physical-layer.ts#L385)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:385](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/serial/serial-physical-layer.ts#L385)
 
 Close the serial port and destroy any associated pipelines.
 
@@ -657,7 +657,7 @@ v0.3.0
 
 > **open**(`cb?`): `void`
 
-Defined in: [src/plugins/serial/serial-physical-layer.ts:308](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/serial/serial-physical-layer.ts#L308)
+Defined in: [src/plugins/serial/serial-physical-layer.ts:308](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/serial/serial-physical-layer.ts#L308)
 
 Open the serial port.
 

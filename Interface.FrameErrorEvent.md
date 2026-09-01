@@ -1,6 +1,6 @@
 # Interface: FrameErrorEvent
 
-Defined in: [src/layers/protocol/types.ts:42](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/types.ts#L42)
+Defined in: [src/layers/protocol/types.ts:42](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/types.ts#L42)
 
 Payload emitted with the `frameError` event when a protocol layer discards a
 malformed, incomplete, or out-of-spec frame.
@@ -11,7 +11,7 @@ malformed, incomplete, or out-of-spec frame.
 
 > `optional` **fc?**: `number`
 
-Defined in: [src/layers/protocol/types.ts:63](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/types.ts#L63)
+Defined in: [src/layers/protocol/types.ts:63](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/types.ts#L63)
 
 Modbus function code byte (0..255), extracted from the frame when available.
 
@@ -21,7 +21,7 @@ Modbus function code byte (0..255), extracted from the frame when available.
 
 > **message**: `string`
 
-Defined in: [src/layers/protocol/types.ts:50](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/types.ts#L50)
+Defined in: [src/layers/protocol/types.ts:50](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/types.ts#L50)
 
 Human-readable description of the failure; sufficient to diagnose the
 problem without reading [raw](#raw).
@@ -32,7 +32,7 @@ problem without reading [raw](#raw).
 
 > **raw**: `Buffer`
 
-Defined in: [src/layers/protocol/types.ts:57](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/types.ts#L57)
+Defined in: [src/layers/protocol/types.ts:57](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/types.ts#L57)
 
 The raw, unprocessable bytes that caused the failure.
 This is a snapshot of the bad frame data and is safe to inspect or log.
@@ -44,7 +44,7 @@ Its length is capped at the protocol-specific maximum frame length.
 
 > `optional` **transaction?**: `number`
 
-Defined in: [src/layers/protocol/types.ts:60](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/types.ts#L60)
+Defined in: [src/layers/protocol/types.ts:60](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/types.ts#L60)
 
 TCP MBAP transaction identifier (big-endian, 16-bit), when available.
 
@@ -54,6 +54,6 @@ TCP MBAP transaction identifier (big-endian, 16-bit), when available.
 
 > **type**: [`FrameErrorEventType`](TypeAlias.FrameErrorEventType)
 
-Defined in: [src/layers/protocol/types.ts:44](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/protocol/types.ts#L44)
+Defined in: [src/layers/protocol/types.ts:44](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/types.ts#L44)
 
 Error classification; see [FrameErrorEventType](TypeAlias.FrameErrorEventType).

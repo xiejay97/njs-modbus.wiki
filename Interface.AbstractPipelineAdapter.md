@@ -1,6 +1,6 @@
 # Interface: AbstractPipelineAdapter
 
-Defined in: [src/layers/abstract-pipeline-adapter.ts:31](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/abstract-pipeline-adapter.ts#L31)
+Defined in: [src/layers/abstract-pipeline-adapter.ts:31](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/abstract-pipeline-adapter.ts#L31)
 
 Structural contract for a write-only adapter that sits between a protocol
 layer and the underlying transport.
@@ -14,7 +14,7 @@ protocol layer only needs the [write](#write) contract and the `data` event.
 
 > **emit**: (`event`, `data`) => `boolean`
 
-Defined in: [src/layers/abstract-pipeline-adapter.ts:47](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/abstract-pipeline-adapter.ts#L47)
+Defined in: [src/layers/abstract-pipeline-adapter.ts:47](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/abstract-pipeline-adapter.ts#L47)
 
 Emit a `data` event.
 
@@ -38,7 +38,7 @@ Emit a `data` event.
 
 > **off**: (`event`, `listener`) => `this`
 
-Defined in: [src/layers/abstract-pipeline-adapter.ts:45](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/abstract-pipeline-adapter.ts#L45)
+Defined in: [src/layers/abstract-pipeline-adapter.ts:45](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/abstract-pipeline-adapter.ts#L45)
 
 Unsubscribe from the `data` event.
 
@@ -62,7 +62,7 @@ Unsubscribe from the `data` event.
 
 > **on**: (`event`, `listener`) => `this`
 
-Defined in: [src/layers/abstract-pipeline-adapter.ts:41](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/abstract-pipeline-adapter.ts#L41)
+Defined in: [src/layers/abstract-pipeline-adapter.ts:41](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/abstract-pipeline-adapter.ts#L41)
 
 Subscribe to the `data` event.
 
@@ -86,7 +86,7 @@ Subscribe to the `data` event.
 
 > **once**: (`event`, `listener`) => `this`
 
-Defined in: [src/layers/abstract-pipeline-adapter.ts:43](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/abstract-pipeline-adapter.ts#L43)
+Defined in: [src/layers/abstract-pipeline-adapter.ts:43](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/abstract-pipeline-adapter.ts#L43)
 
 Subscribe once to the `data` event.
 
@@ -110,7 +110,7 @@ Subscribe once to the `data` event.
 
 > **write**: (`data`, `cb?`) => `void`
 
-Defined in: [src/layers/abstract-pipeline-adapter.ts:38](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/layers/abstract-pipeline-adapter.ts#L38)
+Defined in: [src/layers/abstract-pipeline-adapter.ts:38](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/abstract-pipeline-adapter.ts#L38)
 
 Write a raw frame to the transport.
 

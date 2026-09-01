@@ -1,22 +1,23 @@
 # Interface: CustomFunctionCode
 
-Defined in: [src/types.ts:157](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L157)
+Defined in: [src/types.ts:158](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L158)
 
 Defines a non-standard / user-defined Modbus function code.
 
 Registration paths:
 
-*   `RtuApplicationLayer.addCustomFunctionCode(cfc)` — framing only.
-*   `ModbusSlave.addCustomFunctionCode(cfc)` — framing + slave-side dispatch via `handle`.
+*   `RtuProtocolLayer.addCustomFunctionCode(cfc)` — framing only.
+*   `ModbusSlave.addCustomFunctionCode(cfc, response)` — framing + slave-side dispatch.
 *   `ModbusMaster.addCustomFunctionCode(cfc)` + `ModbusMaster.sendCustomFC(...)` — framing + request issuance.
 
-The two `predict*` callbacks declare how to derive the total RTU frame length
-(PDU + 2-byte CRC) from leading bytes; they are required so the framing FSM
-can advance without the deleted sliding-window CRC fallback.
-
-Return `0` to signal "need more bytes before I can decide".
-Return `-1` to signal "cannot determine the length".
-Return a positive integer (>= 4, <= 256) for the total frame length.
+RTU registrations must additionally provide a `determineFrameLength`
+callback — required through the conditional registration signatures, not
+part of this base interface — declaring how to derive the total RTU frame
+length (unit byte + FC + payload + 2-byte CRC) from leading bytes, so the
+framing FSM can advance without a sliding-window CRC fallback. Its return
+protocol: `0` = need more bytes before the length can be decided,
+`-1` = the length cannot be determined, a positive integer (>= 4, <= 256)
+\= the total frame length.
 
 ## Properties
 
@@ -24,7 +25,7 @@ Return a positive integer (>= 4, <= 256) for the total frame length.
 
 > **fc**: `number`
 
-Defined in: [src/types.ts:161](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L161)
+Defined in: [src/types.ts:162](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L162)
 
 Function code byte (0..255, excluding 0x80 exception bit).
 
@@ -34,7 +35,7 @@ Function code byte (0..255, excluding 0x80 exception bit).
 
 > `optional` **requestAddressRange?**: (`unit`, `fc`, `data`) => `object`
 
-Defined in: [src/types.ts:181](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L181)
+Defined in: [src/types.ts:182](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L182)
 
 Optional address-range extractor for access-control gating.
 
@@ -99,7 +100,7 @@ Address ranges touched by this request, keyed by table name.
 
 > `optional` **requestFingerprint?**: (`unit`, `fc`, `data`) => `number`
 
-Defined in: [src/types.ts:195](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L195)
+Defined in: [src/types.ts:196](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L196)
 
 Optional fingerprint extractor for deduplication queue strategy.
 

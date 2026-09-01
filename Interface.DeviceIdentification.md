@@ -1,14 +1,14 @@
 # Interface: DeviceIdentification
 
-Defined in: [src/types.ts:92](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L92)
+Defined in: [src/types.ts:92](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L92)
 
-Slave-side configuration block used to answer FC 43 / MEI 14
-(`READ_DEVICE_IDENTIFICATION`, V1.1b3 §6.21).
+Parsed FC 43 / MEI 14 (`READ_DEVICE_IDENTIFICATION`, V1.1b3 §6.21)
+response — the decode target of the master's `readDeviceIdentification`.
 
-Each entry in `objects` represents a TLV (id, length-prefixed string) tuple
-on the wire; the framing layer fragments the response when the cumulative
-payload would exceed the 253-byte PDU limit and toggles `moreFollows`
-accordingly.
+Each entry in `objects` is a TLV (id, length-prefixed string) tuple decoded
+from the wire; when the cumulative payload would exceed the 253-byte PDU
+limit the slave fragments its response and sets `moreFollows`, with
+`nextObjectId` carrying the id to continue from.
 
 ## Properties
 
@@ -16,7 +16,7 @@ accordingly.
 
 > **conformityLevel**: `number`
 
-Defined in: [src/types.ts:101](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L101)
+Defined in: [src/types.ts:101](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L101)
 
 Conformity level reported back to the master (0x81/0x82/0x83).
 
@@ -26,7 +26,7 @@ Conformity level reported back to the master (0x81/0x82/0x83).
 
 > **moreFollows**: `boolean`
 
-Defined in: [src/types.ts:106](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L106)
+Defined in: [src/types.ts:106](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L106)
 
 `true` when the response is fragmented and more objects follow.
 
@@ -36,7 +36,7 @@ Defined in: [src/types.ts:106](https://github.com/xiejay97/njs-modbus/blob/fedb7
 
 > **nextObjectId**: `number`
 
-Defined in: [src/types.ts:111](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L111)
+Defined in: [src/types.ts:111](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L111)
 
 Next object id to query when `moreFollows` is set; 0 when terminated.
 
@@ -46,7 +46,7 @@ Next object id to query when `moreFollows` is set; 0 when terminated.
 
 > **objects**: `object`\[]
 
-Defined in: [src/types.ts:116](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L116)
+Defined in: [src/types.ts:116](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L116)
 
 TLV objects to return; each `value` is encoded as ASCII bytes.
 
@@ -64,6 +64,6 @@ TLV objects to return; each `value` is encoded as ASCII bytes.
 
 > **readDeviceIDCode**: `number`
 
-Defined in: [src/types.ts:96](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/types.ts#L96)
+Defined in: [src/types.ts:96](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/types.ts#L96)
 
 Echoed Read Device ID code (1..4); see `ReadDeviceIDCode`.

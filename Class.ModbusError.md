@@ -1,12 +1,15 @@
 # Class: ModbusError
 
-Defined in: [src/error-code.ts:74](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/error-code.ts#L74)
+Defined in: [src/error-code.ts:77](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/error-code.ts#L77)
 
 Strongly-typed `Error` subclass that carries a Modbus exception code.
 
-Throwing this from a slave handler causes the slave dispatcher to encode
-the exception response (FC | 0x80 followed by `code`); throwing it from a
-master callback path surfaces the slave's reported exception to user code.
+On the master, a request callback receives a `ModbusError` when the slave
+answers with an exception response (FC | 0x80 followed by `code`), or when
+an access-authorizer gate denies the request with a numeric [ErrorCode](Enumeration.ErrorCode).
+Slave unit handlers never throw this type — they report failures to the
+dispatcher as a plain [ErrorCode](Enumeration.ErrorCode) through their result callback, and
+the dispatcher encodes the exception response from that number.
 
 The `name` property is fixed to `'ModbusError'` so [getCodeByError](Function.getCodeByError)
 can reliably identify it across realm / V8 isolate boundaries without
@@ -22,7 +25,7 @@ relying on `instanceof`.
 
 > **new ModbusError**(`code`, `message?`): `ModbusError`
 
-Defined in: [src/error-code.ts:80](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/error-code.ts#L80)
+Defined in: [src/error-code.ts:83](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/error-code.ts#L83)
 
 #### Parameters
 
@@ -65,7 +68,7 @@ Defined in: node\_modules/.pnpm/typescript@6.0.3/node\_modules/typescript/lib/li
 
 > `readonly` **code**: [`ErrorCode`](Enumeration.ErrorCode)
 
-Defined in: [src/error-code.ts:81](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/error-code.ts#L81)
+Defined in: [src/error-code.ts:84](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/error-code.ts#L84)
 
 Modbus exception code carried on the wire.
 

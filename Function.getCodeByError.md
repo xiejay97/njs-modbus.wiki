@@ -2,10 +2,13 @@
 
 > **getCodeByError**(`err`): [`ErrorCode`](Enumeration.ErrorCode)
 
-Defined in: [src/error-code.ts:131](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/error-code.ts#L131)
+Defined in: [src/error-code.ts:137](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/error-code.ts#L137)
 
 Map an arbitrary `Error` back to a Modbus exception code for transport on
-the wire. Used by the slave dispatch path when a user handler throws.
+the wire. Not called by the built-in dispatch paths — slave unit handlers
+report plain [ErrorCode](Enumeration.ErrorCode) values via callback — so this is a standalone
+utility for userland gateways / proxies / middleware that hold an `Error`
+and need the closest wire-encodable code.
 
 Recognises `ModbusError` instances by `name === 'ModbusError'` and a valid
 `code`. If the code is missing or invalid, or if the error has been rebuilt

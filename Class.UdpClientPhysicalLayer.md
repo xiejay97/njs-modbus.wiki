@@ -1,6 +1,6 @@
 # Class: UdpClientPhysicalLayer
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:151](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-client-physical-layer.ts#L151)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:151](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-client-physical-layer.ts#L151)
 
 UDP client physical layer.
 
@@ -17,7 +17,7 @@ Binds a local UDP socket, connects it to a remote endpoint, and emits a
 
 > **new UdpClientPhysicalLayer**(`options?`): `UdpClientPhysicalLayer`
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:175](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-client-physical-layer.ts#L175)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:175](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-client-physical-layer.ts#L175)
 
 #### Parameters
 
@@ -101,7 +101,7 @@ regular `'error'` listener is installed.
 
 > **get** **socket**(): `Socket` | `null`
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:168](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-client-physical-layer.ts#L168)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:168](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-client-physical-layer.ts#L168)
 
 Underlying `Socket` instance when open, otherwise `null`.
 
@@ -117,7 +117,7 @@ Underlying `Socket` instance when open, otherwise `null`.
 
 > **get** **state**(): [`PhysicalLayerState`](Enumeration.PhysicalLayerState)
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:163](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-client-physical-layer.ts#L163)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:163](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-client-physical-layer.ts#L163)
 
 Current lifecycle state of this physical layer.
 
@@ -211,7 +211,7 @@ v0.1.26
 
 > **close**(`cb?`): `void`
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:277](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-client-physical-layer.ts#L277)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:277](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-client-physical-layer.ts#L277)
 
 Close the UDP socket and destroy any associated pipelines.
 
@@ -627,7 +627,7 @@ v0.3.0
 
 > **open**(`remote`, `cb?`): `void`
 
-Defined in: [src/plugins/udp/udp-client-physical-layer.ts:189](https://github.com/xiejay97/njs-modbus/blob/fedb7264e677696b11ba33f91be568f45e753e88/src/plugins/udp/udp-client-physical-layer.ts#L189)
+Defined in: [src/plugins/udp/udp-client-physical-layer.ts:189](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/plugins/udp/udp-client-physical-layer.ts#L189)
 
 Open a connected UDP socket to a remote Modbus endpoint.
 
