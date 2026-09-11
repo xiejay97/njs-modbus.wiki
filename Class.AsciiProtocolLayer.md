@@ -1,6 +1,6 @@
 # Class: AsciiProtocolLayer
 
-Defined in: [src/layers/protocol/ascii-protocol-layer.ts:91](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/ascii-protocol-layer.ts#L91)
+Defined in: [src/layers/protocol/ascii-protocol-layer.ts:91](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/ascii-protocol-layer.ts#L91)
 
 Modbus ASCII protocol framing layer.
 
@@ -19,7 +19,7 @@ strict uppercase hex or lenient lowercase hex.
 
 > **new AsciiProtocolLayer**(`role`, `options?`): `AsciiProtocolLayer`
 
-Defined in: [src/layers/protocol/ascii-protocol-layer.ts:110](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/ascii-protocol-layer.ts#L110)
+Defined in: [src/layers/protocol/ascii-protocol-layer.ts:110](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/ascii-protocol-layer.ts#L110)
 
 #### Parameters
 
@@ -52,7 +52,7 @@ A new AsciiProtocolLayer instance.
 
 > **customFunctionCodes**: ([`CustomFunctionCode`](Interface.CustomFunctionCode) | `undefined`)\[]
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:88](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/abstract-protocol-layer.ts#L88)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:88](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/abstract-protocol-layer.ts#L88)
 
 Registry of custom function codes for variable-length frame prediction.
 
@@ -70,7 +70,7 @@ expect before declaring a frame complete.
 
 > `optional` **onFrame?**: (`frame`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:50](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/abstract-protocol-layer.ts#L50)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:50](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/abstract-protocol-layer.ts#L50)
 
 Callback invoked when a complete, valid frame is decoded. Receives the frame eagerly.
 
@@ -94,7 +94,7 @@ Callback invoked when a complete, valid frame is decoded. Receives the frame eag
 
 > `optional` **onFrameError?**: (`event`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:54](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/abstract-protocol-layer.ts#L54)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:54](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/abstract-protocol-layer.ts#L54)
 
 Callback invoked when a malformed or incomplete frame is discarded. Receives the event eagerly.
 
@@ -118,7 +118,7 @@ Callback invoked when a malformed or incomplete frame is discarded. Receives the
 
 > `optional` **onFrameErrorLazy?**: (`lazy`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:56](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/abstract-protocol-layer.ts#L56)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:56](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/abstract-protocol-layer.ts#L56)
 
 Callback invoked when a malformed or incomplete frame is discarded. Receives a lazy producer.
 
@@ -142,7 +142,7 @@ Callback invoked when a malformed or incomplete frame is discarded. Receives a l
 
 > `optional` **onFrameLazy?**: (`lazy`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:52](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/abstract-protocol-layer.ts#L52)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:52](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/abstract-protocol-layer.ts#L52)
 
 Callback invoked when a complete, valid frame is decoded. Receives a lazy producer.
 
@@ -166,7 +166,7 @@ Callback invoked when a complete, valid frame is decoded. Receives a lazy produc
 
 > `optional` **onTransactionId?**: (`transactionId`) => `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:79](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/abstract-protocol-layer.ts#L79)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:79](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/abstract-protocol-layer.ts#L79)
 
 Callback invoked when the framing layer has parsed enough of a new inbound
 frame to identify the request it answers.
@@ -209,7 +209,7 @@ MBAP transaction id parsed from the inbound header.
 
 > `readonly` **PROTOCOL**: `"ASCII"`
 
-Defined in: [src/layers/protocol/ascii-protocol-layer.ts:93](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/ascii-protocol-layer.ts#L93)
+Defined in: [src/layers/protocol/ascii-protocol-layer.ts:93](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/ascii-protocol-layer.ts#L93)
 
 Always `'ASCII'` for this implementation.
 
@@ -223,7 +223,7 @@ Always `'ASCII'` for this implementation.
 
 > `readonly` **ROLE**: `"MASTER"` | `"SLAVE"`
 
-Defined in: [src/layers/protocol/ascii-protocol-layer.ts:95](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/ascii-protocol-layer.ts#L95)
+Defined in: [src/layers/protocol/ascii-protocol-layer.ts:95](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/ascii-protocol-layer.ts#L95)
 
 Role of the owning stack — `'MASTER'` or `'SLAVE'`.
 
@@ -237,7 +237,7 @@ Role of the owning stack — `'MASTER'` or `'SLAVE'`.
 
 > **addCustomFunctionCode**(`cfc`): `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:97](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/abstract-protocol-layer.ts#L97)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:97](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/abstract-protocol-layer.ts#L97)
 
 Register a custom function code for framing-level length prediction.
 
@@ -269,7 +269,7 @@ When `cfc.fc` is not an integer in `0..255`.
 
 > **decode**(`data`): `void`
 
-Defined in: [src/layers/protocol/ascii-protocol-layer.ts:137](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/ascii-protocol-layer.ts#L137)
+Defined in: [src/layers/protocol/ascii-protocol-layer.ts:137](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/ascii-protocol-layer.ts#L137)
 
 Decode incoming ASCII bytes into ADU `frame` events.
 
@@ -301,7 +301,7 @@ Hot Path: Strictly Inline. Do not refactor into sub-routines.
 
 > **encode**(`unit`, `fc`, `data`, `transaction?`): `Buffer`
 
-Defined in: [src/layers/protocol/ascii-protocol-layer.ts:401](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/ascii-protocol-layer.ts#L401)
+Defined in: [src/layers/protocol/ascii-protocol-layer.ts:401](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/ascii-protocol-layer.ts#L401)
 
 Encode a unit/FC/payload tuple into a complete Modbus ASCII frame.
 
@@ -351,7 +351,7 @@ Hot Path: Strictly Inline. Do not refactor into sub-routines.
 
 > **flush**(): `void`
 
-Defined in: [src/layers/protocol/ascii-protocol-layer.ts:124](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/ascii-protocol-layer.ts#L124)
+Defined in: [src/layers/protocol/ascii-protocol-layer.ts:124](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/ascii-protocol-layer.ts#L124)
 
 Reset the framing FSM to its `idle` state and discard any partial frame.
 
@@ -371,7 +371,7 @@ Reset the framing FSM to its `idle` state and discard any partial frame.
 
 > **removeCustomFunctionCode**(`fc`): `void`
 
-Defined in: [src/layers/protocol/abstract-protocol-layer.ts:112](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/layers/protocol/abstract-protocol-layer.ts#L112)
+Defined in: [src/layers/protocol/abstract-protocol-layer.ts:112](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/abstract-protocol-layer.ts#L112)
 
 Remove a previously registered custom function code.
 

@@ -1,6 +1,6 @@
 # Class: ModbusMaster\<P>
 
-Defined in: [src/master/master.ts:233](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L233)
+Defined in: [src/master/master.ts:233](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L233)
 
 Modbus master / client orchestrator.
 
@@ -44,7 +44,7 @@ Transport protocol literal — `'TCP'`, `'RTU'`, or `'ASCII'`.
 
 > **new ModbusMaster**<`P`>(`options`): `ModbusMaster`<`P`>
 
-Defined in: [src/master/master.ts:321](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L321)
+Defined in: [src/master/master.ts:321](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L321)
 
 #### Parameters
 
@@ -80,7 +80,7 @@ responses back to requests.
 
 > **addListener**: <`K`>(`eventName`, `listener`) => `this`
 
-Defined in: [src/utils/compact-event.ts:82](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/utils/compact-event.ts#L82)
+Defined in: [src/utils/compact-event.ts:82](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/utils/compact-event.ts#L82)
 
 Alias for [on](#on).
 
@@ -124,7 +124,7 @@ Callback invoked when the event fires.
 
 > **handleFC17**: {(`unit`, `serverIdLength?`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `serverIdLength?`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`ServerId`](Interface.ServerId)>>; }
 
-Defined in: [src/master/master.ts:1590](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1590)
+Defined in: [src/master/master.ts:1584](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1584)
 
 Alias for [reportServerId](#reportserverid).
 
@@ -236,7 +236,7 @@ disagrees with the actual response length.
 
 > **handleFC22**: {(`unit`, `address`, `andMask`, `orMask`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `andMask`, `orMask`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<{ `andMask`: `number`; `orMask`: `number`; }>>; }
 
-Defined in: [src/master/master.ts:1663](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1663)
+Defined in: [src/master/master.ts:1657](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1657)
 
 Alias for [maskWriteRegister](#maskwriteregister).
 
@@ -362,7 +362,7 @@ Same as [readCoils](#readcoils).
 
 > **handleFC23**: {(`unit`, `read`, `write`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; <`T`>(`unit`, `read`, `write`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>; }
 
-Defined in: [src/master/master.ts:1742](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1742)
+Defined in: [src/master/master.ts:1736](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1736)
 
 Alias for [readAndWriteMultipleRegisters](#readandwritemultipleregisters).
 
@@ -508,7 +508,7 @@ Same as [readCoils](#readcoils).
 
 > **handleFC43\_14**: {(`unit`, `readDeviceIDCode`, `objectId`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `readDeviceIDCode`, `objectId`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`DeviceIdentification`](Interface.DeviceIdentification)>>; }
 
-Defined in: [src/master/master.ts:1836](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1836)
+Defined in: [src/master/master.ts:1830](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1830)
 
 Alias for [readDeviceIdentification](#readdeviceidentification).
 
@@ -646,7 +646,7 @@ does not match the cumulative TLV body length.
 
 > **handleFC8\_0**: {(`unit`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>; }
 
-Defined in: [src/master/master.ts:1322](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1322)
+Defined in: [src/master/master.ts:1316](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1316)
 
 Alias for [diagnosticsReturnQueryData](#diagnosticsreturnquerydata).
 
@@ -754,7 +754,7 @@ when the echoed data does not match the request.
 
 > `readonly` **queueStrategy**: [`ModbusQueueStrategy`](TypeAlias.ModbusQueueStrategy)
 
-Defined in: [src/master/master.ts:235](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L235)
+Defined in: [src/master/master.ts:235](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L235)
 
 Resolved queue strategy — see [ModbusQueueStrategy](TypeAlias.ModbusQueueStrategy).
 
@@ -764,7 +764,7 @@ Resolved queue strategy — see [ModbusQueueStrategy](TypeAlias.ModbusQueueStrat
 
 > **removeListener**: <`K`>(`eventName`, `listener`) => `this`
 
-Defined in: [src/utils/compact-event.ts:84](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/utils/compact-event.ts#L84)
+Defined in: [src/utils/compact-event.ts:84](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/utils/compact-event.ts#L84)
 
 Alias for [off](#off).
 
@@ -808,7 +808,7 @@ Listener reference to remove.
 
 > `readonly` **responseTimeout**: `number`
 
-Defined in: [src/master/master.ts:237](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L237)
+Defined in: [src/master/master.ts:237](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L237)
 
 Default per-request response timeout in milliseconds - deadline for the first response byte.
 
@@ -818,7 +818,7 @@ Default per-request response timeout in milliseconds - deadline for the first re
 
 > `readonly` **totalTimeout**: `number`
 
-Defined in: [src/master/master.ts:244](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L244)
+Defined in: [src/master/master.ts:244](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L244)
 
 Default per-request total timeout in milliseconds - hard cap on the full
 request/response cycle. `Infinity` means no cap: a response that starts
@@ -831,7 +831,7 @@ guarantee termination.
 
 > **writeFC1**: {(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>; }
 
-Defined in: [src/master/master.ts:979](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L979)
+Defined in: [src/master/master.ts:973](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L973)
 
 Alias for [readCoils](#readcoils) — kept for users that prefer the FC-numeric naming.
 
@@ -953,7 +953,7 @@ typed [ModbusError](Class.ModbusError) when the slave returns an exception respo
 
 > **writeFC15**: {(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; <`T`>(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>; }
 
-Defined in: [src/master/master.ts:1388](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1388)
+Defined in: [src/master/master.ts:1382](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1382)
 
 Alias for [writeMultipleCoils](#writemultiplecoils).
 
@@ -1083,7 +1083,7 @@ Same as [readCoils](#readcoils).
 
 > **writeFC16**: {(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; <`T`>(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>; }
 
-Defined in: [src/master/master.ts:1507](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1507)
+Defined in: [src/master/master.ts:1501](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1501)
 
 Alias for [writeMultipleRegisters](#writemultipleregisters).
 
@@ -1205,7 +1205,7 @@ Same as [readCoils](#readcoils).
 
 > **writeFC2**: {(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>; }
 
-Defined in: [src/master/master.ts:1018](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1018)
+Defined in: [src/master/master.ts:1012](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1012)
 
 Alias for [readDiscreteInputs](#readdiscreteinputs).
 
@@ -1317,7 +1317,7 @@ Same as [readCoils](#readcoils).
 
 > **writeFC3**: {(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>; }
 
-Defined in: [src/master/master.ts:1120](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1120)
+Defined in: [src/master/master.ts:1114](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1114)
 
 Alias for [readHoldingRegisters](#readholdingregisters).
 
@@ -1431,7 +1431,7 @@ Same as [readCoils](#readcoils).
 
 > **writeFC4**: {(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>; }
 
-Defined in: [src/master/master.ts:1155](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1155)
+Defined in: [src/master/master.ts:1149](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1149)
 
 Alias for [readInputRegisters](#readinputregisters).
 
@@ -1543,7 +1543,7 @@ Same as [readCoils](#readcoils).
 
 > **writeFC5**: {(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`0` | `1`>>; }
 
-Defined in: [src/master/master.ts:1189](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1189)
+Defined in: [src/master/master.ts:1183](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1183)
 
 Alias for [writeSingleCoil](#writesinglecoil).
 
@@ -1655,7 +1655,7 @@ Same as [readCoils](#readcoils).
 
 > **writeFC6**: {(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>; (`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>; }
 
-Defined in: [src/master/master.ts:1256](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1256)
+Defined in: [src/master/master.ts:1250](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1250)
 
 Alias for [writeSingleRegister](#writesingleregister).
 
@@ -1769,7 +1769,7 @@ Same as [readCoils](#readcoils).
 
 > **get** **destroyed**(): `boolean`
 
-Defined in: [src/master/master.ts:256](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L256)
+Defined in: [src/master/master.ts:256](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L256)
 
 `true` after [destroy](#destroy) has been called.
 
@@ -1785,7 +1785,7 @@ Defined in: [src/master/master.ts:256](https://github.com/xiejay97/njs-modbus/bl
 
 > **get** **transactionId**(): `number`
 
-Defined in: [src/master/master.ts:251](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L251)
+Defined in: [src/master/master.ts:251](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L251)
 
 The next 16-bit TCP transaction identifier that will be stamped into an
 outbound MBAP header. For RTU and ASCII transports the counter is unused
@@ -1801,7 +1801,7 @@ and remains at its initial value.
 
 > **addCustomFunctionCode**(`cfc`): `void`
 
-Defined in: [src/master/master.ts:2049](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L2049)
+Defined in: [src/master/master.ts:2043](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L2043)
 
 Register a custom (non-standard) function code for outbound requests.
 
@@ -1826,7 +1826,7 @@ Custom function-code descriptor.
 
 > **deleteAccessAuthorizer**(): `this`
 
-Defined in: [src/master/master.ts:2108](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L2108)
+Defined in: [src/master/master.ts:2102](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L2102)
 
 Remove the access-control policy installed by [setAccessAuthorizer](#setaccessauthorizer).
 
@@ -1845,7 +1845,7 @@ access-control gate until a new authorizer is installed.
 
 > **destroy**(): `void`
 
-Defined in: [src/master/master.ts:2120](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L2120)
+Defined in: [src/master/master.ts:2114](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L2114)
 
 Destroy the master and cancel all pending activity.
 
@@ -1865,7 +1865,7 @@ timers are cleared, and listeners are removed.
 
 > **diagnosticsReturnQueryData**(`unit`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1339](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1339)
+Defined in: [src/master/master.ts:1333](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1333)
 
 FC 8 / Sub-function 0x0000 — Diagnostics: Return Query Data (V1.1b3 §6.8).
 Sends a 2-byte sub-function code (`0x0000`) and a 2-byte data value; the
@@ -1916,7 +1916,7 @@ when the echoed data does not match the request.
 
 > **diagnosticsReturnQueryData**(`unit`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>
 
-Defined in: [src/master/master.ts:1340](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1340)
+Defined in: [src/master/master.ts:1334](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1334)
 
 FC 8 / Sub-function 0x0000 — Diagnostics: Return Query Data (V1.1b3 §6.8).
 Sends a 2-byte sub-function code (`0x0000`) and a 2-byte data value; the
@@ -1969,7 +1969,7 @@ when the echoed data does not match the request.
 
 > `protected` **emit**<`K`>(`eventName`, ...`args`): `boolean`
 
-Defined in: [src/utils/compact-event.ts:179](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/utils/compact-event.ts#L179)
+Defined in: [src/utils/compact-event.ts:179](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/utils/compact-event.ts#L179)
 
 Synchronously invoke all listeners for `eventName`.
 
@@ -2011,7 +2011,7 @@ Arguments passed to each listener.
 
 > `protected` **emitLazy**<`K`>(`eventName`, `payloadFactory`): `boolean`
 
-Defined in: [src/utils/compact-event.ts:265](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/utils/compact-event.ts#L265)
+Defined in: [src/utils/compact-event.ts:265](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/utils/compact-event.ts#L265)
 
 Emit a single-argument event, but only compute the payload if listeners
 are registered.
@@ -2056,7 +2056,7 @@ Factory called once when at least one listener exists.
 
 > **maskWriteRegister**(`unit`, `address`, `andMask`, `orMask`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1680](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1680)
+Defined in: [src/master/master.ts:1674](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1674)
 
 FC 22 — Mask Write Register (V1.1b3 §6.16). Atomically updates one
 holding register: `result = (current AND andMask) OR (orMask AND NOT andMask)`.
@@ -2116,7 +2116,7 @@ Same as [readCoils](#readcoils).
 
 > **maskWriteRegister**(`unit`, `address`, `andMask`, `orMask`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<{ `andMask`: `number`; `orMask`: `number`; }>>
 
-Defined in: [src/master/master.ts:1688](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1688)
+Defined in: [src/master/master.ts:1682](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1682)
 
 FC 22 — Mask Write Register (V1.1b3 §6.16). Atomically updates one
 holding register: `result = (current AND andMask) OR (orMask AND NOT andMask)`.
@@ -2178,7 +2178,7 @@ Same as [readCoils](#readcoils).
 
 > **off**<`K`>(`eventName`, `listener`): `this`
 
-Defined in: [src/utils/compact-event.ts:139](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/utils/compact-event.ts#L139)
+Defined in: [src/utils/compact-event.ts:139](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/utils/compact-event.ts#L139)
 
 Remove a previously registered listener for `eventName`.
 
@@ -2220,7 +2220,7 @@ Listener reference to remove.
 
 > **on**<`K`>(`eventName`, `listener`): `this`
 
-Defined in: [src/utils/compact-event.ts:101](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/utils/compact-event.ts#L101)
+Defined in: [src/utils/compact-event.ts:101](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/utils/compact-event.ts#L101)
 
 Register a listener for `eventName`.
 
@@ -2262,7 +2262,7 @@ Callback invoked when the event fires.
 
 > **once**<`K`>(`eventName`, `listener`): `this`
 
-Defined in: [src/utils/compact-event.ts:121](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/utils/compact-event.ts#L121)
+Defined in: [src/utils/compact-event.ts:121](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/utils/compact-event.ts#L121)
 
 Register a one-time listener for `eventName`.
 
@@ -2308,7 +2308,7 @@ Callback invoked when the event fires.
 
 > **readAndWriteMultipleRegisters**(`unit`, `read`, `write`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1759](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1759)
+Defined in: [src/master/master.ts:1753](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1753)
 
 FC 23 — Read/Write Multiple Registers (V1.1b3 §6.17). Atomically
 performs a write-then-read against two register windows in one frame.
@@ -2375,7 +2375,7 @@ Same as [readCoils](#readcoils).
 
 > **readAndWriteMultipleRegisters**<`T`>(`unit`, `read`, `write`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
 
-Defined in: [src/master/master.ts:1766](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1766)
+Defined in: [src/master/master.ts:1760](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1760)
 
 FC 23 — Read/Write Multiple Registers (V1.1b3 §6.17). Atomically
 performs a write-then-read against two register windows in one frame.
@@ -2452,7 +2452,7 @@ Same as [readCoils](#readcoils).
 
 > **readCoils**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:999](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L999)
+Defined in: [src/master/master.ts:993](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L993)
 
 FC 1 — Read Coils (V1.1b3 §6.1). Reads `length` discrete coil values
 starting at `address`.
@@ -2510,7 +2510,7 @@ typed [ModbusError](Class.ModbusError) when the slave returns an exception respo
 
 > **readCoils**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>
 
-Defined in: [src/master/master.ts:1000](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1000)
+Defined in: [src/master/master.ts:994](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L994)
 
 FC 1 — Read Coils (V1.1b3 §6.1). Reads `length` discrete coil values
 starting at `address`.
@@ -2572,7 +2572,7 @@ typed [ModbusError](Class.ModbusError) when the slave returns an exception respo
 
 > **readDeviceIdentification**(`unit`, `readDeviceIDCode`, `objectId`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1864](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1864)
+Defined in: [src/master/master.ts:1858](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1858)
 
 FC 43 / MEI 14 — Read Device Identification (V1.1b3 §6.21). Queries
 the slave's TLV identification table.
@@ -2638,7 +2638,7 @@ does not match the cumulative TLV body length.
 
 > **readDeviceIdentification**(`unit`, `readDeviceIDCode`, `objectId`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`DeviceIdentification`](Interface.DeviceIdentification)>>
 
-Defined in: [src/master/master.ts:1871](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1871)
+Defined in: [src/master/master.ts:1865](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1865)
 
 FC 43 / MEI 14 — Read Device Identification (V1.1b3 §6.21). Queries
 the slave's TLV identification table.
@@ -2708,7 +2708,7 @@ does not match the cumulative TLV body length.
 
 > **readDiscreteInputs**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1033](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1033)
+Defined in: [src/master/master.ts:1027](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1027)
 
 FC 2 — Read Discrete Inputs (V1.1b3 §6.2). Identical request/response
 shape to FC 1, against the read-only discrete-input table.
@@ -2761,7 +2761,7 @@ Same as [readCoils](#readcoils).
 
 > **readDiscreteInputs**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<(`0` | `1`)\[]>>
 
-Defined in: [src/master/master.ts:1034](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1034)
+Defined in: [src/master/master.ts:1028](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1028)
 
 FC 2 — Read Discrete Inputs (V1.1b3 §6.2). Identical request/response
 shape to FC 1, against the read-only discrete-input table.
@@ -2818,7 +2818,7 @@ Same as [readCoils](#readcoils).
 
 > **readHoldingRegisters**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1136](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1136)
+Defined in: [src/master/master.ts:1130](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1130)
 
 FC 3 — Read Holding Registers (V1.1b3 §6.3). Reads `length` holding
 registers starting at `address`.
@@ -2872,7 +2872,7 @@ Same as [readCoils](#readcoils).
 
 > **readHoldingRegisters**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
 
-Defined in: [src/master/master.ts:1137](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1137)
+Defined in: [src/master/master.ts:1131](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1131)
 
 FC 3 — Read Holding Registers (V1.1b3 §6.3). Reads `length` holding
 registers starting at `address`.
@@ -2930,7 +2930,7 @@ Same as [readCoils](#readcoils).
 
 > **readInputRegisters**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1170](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1170)
+Defined in: [src/master/master.ts:1164](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1164)
 
 FC 4 — Read Input Registers (V1.1b3 §6.4). Identical request/response
 shape to FC 3, against the read-only input-register table.
@@ -2983,7 +2983,7 @@ Same as [readCoils](#readcoils).
 
 > **readInputRegisters**(`unit`, `address`, `length`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`\[]>>
 
-Defined in: [src/master/master.ts:1171](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1171)
+Defined in: [src/master/master.ts:1165](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1165)
 
 FC 4 — Read Input Registers (V1.1b3 §6.4). Identical request/response
 shape to FC 3, against the read-only input-register table.
@@ -3038,7 +3038,7 @@ Same as [readCoils](#readcoils).
 
 > **removeAllCustomFunctionCodes**(): `void`
 
-Defined in: [src/master/master.ts:2067](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L2067)
+Defined in: [src/master/master.ts:2061](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L2061)
 
 Remove all custom function codes registered on this master.
 
@@ -3052,7 +3052,7 @@ Remove all custom function codes registered on this master.
 
 > **removeAllListeners**(`event?`): `this`
 
-Defined in: [src/utils/compact-event.ts:162](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/utils/compact-event.ts#L162)
+Defined in: [src/utils/compact-event.ts:162](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/utils/compact-event.ts#L162)
 
 Remove all listeners for a specific event, or for all events.
 
@@ -3080,7 +3080,7 @@ Optional event name. When omitted, every listener is cleared.
 
 > **removeCustomFunctionCode**(`fc`): `void`
 
-Defined in: [src/master/master.ts:2062](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L2062)
+Defined in: [src/master/master.ts:2056](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L2056)
 
 Unregister a previously added custom function code.
 
@@ -3104,7 +3104,7 @@ Function code byte to remove.
 
 > **reportServerId**(`unit`, `serverIdLength?`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1610](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1610)
+Defined in: [src/master/master.ts:1604](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1604)
 
 FC 17 — Report Server ID (V1.1b3 §6.13). Queries the slave for its
 vendor-specific identification block.
@@ -3157,7 +3157,7 @@ disagrees with the actual response length.
 
 > **reportServerId**(`unit`, `serverIdLength?`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<[`ServerId`](Interface.ServerId)>>
 
-Defined in: [src/master/master.ts:1611](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1611)
+Defined in: [src/master/master.ts:1605](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1605)
 
 FC 17 — Report Server ID (V1.1b3 §6.13). Queries the slave for its
 vendor-specific identification block.
@@ -3214,7 +3214,7 @@ disagrees with the actual response length.
 
 > **sendCustomFC**(`unit`, `fc`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1993](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1993)
+Defined in: [src/master/master.ts:1987](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1987)
 
 Issue a request against a custom (non-standard) function code.
 
@@ -3275,7 +3275,7 @@ the slave returns an exception response.
 
 > **sendCustomFC**(`unit`, `fc`, `data`, `responseTimeout?`, `totalTimeout?`): `Promise`<`Buffer`<`ArrayBufferLike`>>
 
-Defined in: [src/master/master.ts:1994](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1994)
+Defined in: [src/master/master.ts:1988](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1988)
 
 Issue a request against a custom (non-standard) function code.
 
@@ -3338,7 +3338,7 @@ the slave returns an exception response.
 
 > **setAccessAuthorizer**(`authorizer`): `this`
 
-Defined in: [src/master/master.ts:2095](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L2095)
+Defined in: [src/master/master.ts:2089](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L2089)
 
 Install an access-control policy on the master.
 
@@ -3384,7 +3384,7 @@ master.setAccessAuthorizer({
 
 > **writeMultipleCoils**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1409](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1409)
+Defined in: [src/master/master.ts:1403](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1403)
 
 FC 15 — Write Multiple Coils (V1.1b3 §6.11). Writes a contiguous block
 of coil values starting at `address`.
@@ -3443,7 +3443,7 @@ Same as [readCoils](#readcoils).
 
 > **writeMultipleCoils**<`T`>(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>
 
-Defined in: [src/master/master.ts:1416](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1416)
+Defined in: [src/master/master.ts:1410](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1410)
 
 FC 15 — Write Multiple Coils (V1.1b3 §6.11). Writes a contiguous block
 of coil values starting at `address`.
@@ -3512,7 +3512,7 @@ Same as [readCoils](#readcoils).
 
 > **writeMultipleRegisters**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1524](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1524)
+Defined in: [src/master/master.ts:1518](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1518)
 
 FC 16 — Write Multiple Registers (V1.1b3 §6.12). Writes a contiguous
 block of 16-bit holding-register values starting at `address`.
@@ -3567,7 +3567,7 @@ Same as [readCoils](#readcoils).
 
 > **writeMultipleRegisters**<`T`>(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`T`>>
 
-Defined in: [src/master/master.ts:1531](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1531)
+Defined in: [src/master/master.ts:1525](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1525)
 
 FC 16 — Write Multiple Registers (V1.1b3 §6.12). Writes a contiguous
 block of 16-bit holding-register values starting at `address`.
@@ -3632,7 +3632,7 @@ Same as [readCoils](#readcoils).
 
 > **writeSingleCoil**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1204](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1204)
+Defined in: [src/master/master.ts:1198](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1198)
 
 FC 5 — Write Single Coil (V1.1b3 §6.5). Sets a single coil to ON / OFF.
 
@@ -3685,7 +3685,7 @@ Same as [readCoils](#readcoils).
 
 > **writeSingleCoil**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`0` | `1`>>
 
-Defined in: [src/master/master.ts:1205](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1205)
+Defined in: [src/master/master.ts:1199](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1199)
 
 FC 5 — Write Single Coil (V1.1b3 §6.5). Sets a single coil to ON / OFF.
 
@@ -3742,7 +3742,7 @@ Same as [readCoils](#readcoils).
 
 > **writeSingleRegister**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<`void`>
 
-Defined in: [src/master/master.ts:1271](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1271)
+Defined in: [src/master/master.ts:1265](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1265)
 
 FC 6 — Write Single Register (V1.1b3 §6.6). Writes one 16-bit value
 into the holding-register table.
@@ -3795,7 +3795,7 @@ Same as [readCoils](#readcoils).
 
 > **writeSingleRegister**(`unit`, `address`, `value`, `responseTimeout?`, `totalTimeout?`): `Promise`<[`ModbusResponse`](Interface.ModbusResponse)<`number`>>
 
-Defined in: [src/master/master.ts:1272](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/master/master.ts#L1272)
+Defined in: [src/master/master.ts:1266](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/master/master.ts#L1266)
 
 FC 6 — Write Single Register (V1.1b3 §6.6). Writes one 16-bit value
 into the holding-register table.

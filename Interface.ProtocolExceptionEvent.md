@@ -1,6 +1,6 @@
 # Interface: ProtocolExceptionEvent
 
-Defined in: [src/slave/types.ts:249](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/slave/types.ts#L249)
+Defined in: [src/slave/types.ts:249](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/slave/types.ts#L249)
 
 Payload emitted with the `protocolException` event when the slave responds
 with a Modbus exception function code.
@@ -23,7 +23,7 @@ slave.on('protocolException', (event) => {
 
 > **data**: `Buffer`
 
-Defined in: [src/slave/types.ts:272](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/slave/types.ts#L272)
+Defined in: [src/slave/types.ts:272](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/slave/types.ts#L272)
 
 Snapshot of the PDU payload that triggered the exception.
 This is a copy of the original bytes and is safe to inspect or log.
@@ -34,7 +34,7 @@ This is a copy of the original bytes and is safe to inspect or log.
 
 > **fc**: `number`
 
-Defined in: [src/slave/types.ts:266](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/slave/types.ts#L266)
+Defined in: [src/slave/types.ts:266](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/slave/types.ts#L266)
 
 Modbus function code byte (0..255).
 
@@ -44,7 +44,7 @@ Modbus function code byte (0..255).
 
 > **message**: `string`
 
-Defined in: [src/slave/types.ts:257](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/slave/types.ts#L257)
+Defined in: [src/slave/types.ts:257](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/slave/types.ts#L257)
 
 Human-readable description of the failure; sufficient to diagnose the
 problem without inspecting [data](#data).
@@ -55,7 +55,7 @@ problem without inspecting [data](#data).
 
 > `optional` **transaction?**: `number`
 
-Defined in: [src/slave/types.ts:260](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/slave/types.ts#L260)
+Defined in: [src/slave/types.ts:260](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/slave/types.ts#L260)
 
 TCP MBAP transaction identifier (big-endian, 16-bit), when available.
 
@@ -65,7 +65,7 @@ TCP MBAP transaction identifier (big-endian, 16-bit), when available.
 
 > **type**: [`ProtocolExceptionEventType`](TypeAlias.ProtocolExceptionEventType)
 
-Defined in: [src/slave/types.ts:251](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/slave/types.ts#L251)
+Defined in: [src/slave/types.ts:251](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/slave/types.ts#L251)
 
 Error classification; see [ProtocolExceptionEventType](TypeAlias.ProtocolExceptionEventType).
 
@@ -75,6 +75,6 @@ Error classification; see [ProtocolExceptionEventType](TypeAlias.ProtocolExcepti
 
 > **unit**: `number`
 
-Defined in: [src/slave/types.ts:263](https://github.com/xiejay97/njs-modbus/blob/e52523a60728444600c802b3fedde6be449e1c9c/src/slave/types.ts#L263)
+Defined in: [src/slave/types.ts:263](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/slave/types.ts#L263)
 
 Modbus unit/slave address byte (0..247).
