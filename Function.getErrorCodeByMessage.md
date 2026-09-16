@@ -2,7 +2,7 @@
 
 > **getErrorCodeByMessage**(`message`): [`ErrorCode`](Enumeration.ErrorCode) | `undefined`
 
-Defined in: [src/error-code.ts:115](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/error-code.ts#L115)
+Defined in: [src/error-code.ts:115](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/error-code.ts#L115)
 
 Look up a Modbus exception code from its spec-defined English message text.
 

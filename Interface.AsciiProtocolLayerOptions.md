@@ -1,6 +1,6 @@
 # Interface: AsciiProtocolLayerOptions
 
-Defined in: [src/layers/protocol/ascii-protocol-layer.ts:73](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/ascii-protocol-layer.ts#L73)
+Defined in: [src/layers/protocol/ascii-protocol-layer.ts:81](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/layers/protocol/ascii-protocol-layer.ts#L81)
 
 User-facing ASCII protocol options.
 
@@ -10,7 +10,7 @@ User-facing ASCII protocol options.
 
 > `optional` **lenientHex?**: `boolean`
 
-Defined in: [src/layers/protocol/ascii-protocol-layer.ts:80](https://github.com/xiejay97/njs-modbus/blob/7616af8d00d0a192b89701d38b08d27219c5f742/src/layers/protocol/ascii-protocol-layer.ts#L80)
+Defined in: [src/layers/protocol/ascii-protocol-layer.ts:88](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/layers/protocol/ascii-protocol-layer.ts#L88)
 
 Allow lowercase hex digits (`a..f`) in incoming frames.
 The Modbus ASCII spec requires uppercase only; enable lenience only when
