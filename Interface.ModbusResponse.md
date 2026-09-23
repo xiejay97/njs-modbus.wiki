@@ -1,6 +1,6 @@
 # Interface: ModbusResponse\<T>
 
-Defined in: [src/master/master.ts:104](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/master/master.ts#L104)
+Defined in: [src/master/master.ts:104](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/master/master.ts#L104)
 
 Resolved response from a Modbus slave / server.
 
@@ -23,7 +23,7 @@ Type of the decoded payload (`Uint8Array` for bit reads,
 
 > **buffer**: `Buffer`
 
-Defined in: [src/master/master.ts:109](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/master/master.ts#L109)
+Defined in: [src/master/master.ts:109](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/master/master.ts#L109)
 
 ***
 
@@ -31,7 +31,7 @@ Defined in: [src/master/master.ts:109](https://github.com/xiejay97/njs-modbus/bl
 
 > **data**: `T`
 
-Defined in: [src/master/master.ts:108](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/master/master.ts#L108)
+Defined in: [src/master/master.ts:108](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/master/master.ts#L108)
 
 ***
 
@@ -39,7 +39,7 @@ Defined in: [src/master/master.ts:108](https://github.com/xiejay97/njs-modbus/bl
 
 > **fc**: `number`
 
-Defined in: [src/master/master.ts:107](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/master/master.ts#L107)
+Defined in: [src/master/master.ts:107](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/master/master.ts#L107)
 
 ***
 
@@ -47,7 +47,7 @@ Defined in: [src/master/master.ts:107](https://github.com/xiejay97/njs-modbus/bl
 
 > `optional` **transaction?**: `number`
 
-Defined in: [src/master/master.ts:105](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/master/master.ts#L105)
+Defined in: [src/master/master.ts:105](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/master/master.ts#L105)
 
 ***
 
@@ -55,4 +55,4 @@ Defined in: [src/master/master.ts:105](https://github.com/xiejay97/njs-modbus/bl
 
 > **unit**: `number`
 
-Defined in: [src/master/master.ts:106](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/master/master.ts#L106)
+Defined in: [src/master/master.ts:106](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/master/master.ts#L106)

@@ -1,6 +1,6 @@
 # Class: UdpServerPhysicalLayer
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:169](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/plugins/udp/udp-server-physical-layer.ts#L169)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:169](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/plugins/udp/udp-server-physical-layer.ts#L169)
 
 UDP server physical layer.
 
@@ -17,7 +17,7 @@ unique remote peer, and emits it through the `connect` event.
 
 > **new UdpServerPhysicalLayer**(`options?`, `security?`): `UdpServerPhysicalLayer`
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:200](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/plugins/udp/udp-server-physical-layer.ts#L200)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:200](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/plugins/udp/udp-server-physical-layer.ts#L200)
 
 #### Parameters
 
@@ -107,7 +107,7 @@ regular `'error'` listener is installed.
 
 > **get** **socket**(): `Socket` | `null`
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:192](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/plugins/udp/udp-server-physical-layer.ts#L192)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:192](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/plugins/udp/udp-server-physical-layer.ts#L192)
 
 Underlying `Socket` instance when bound, otherwise `null`.
 
@@ -123,7 +123,7 @@ Underlying `Socket` instance when bound, otherwise `null`.
 
 > **get** **state**(): [`PhysicalLayerState`](Enumeration.PhysicalLayerState)
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:187](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/plugins/udp/udp-server-physical-layer.ts#L187)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:187](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/plugins/udp/udp-server-physical-layer.ts#L187)
 
 Current lifecycle state of this physical layer.
 
@@ -217,7 +217,7 @@ v0.1.26
 
 > **close**(`cb?`): `void`
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:383](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/plugins/udp/udp-server-physical-layer.ts#L383)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:383](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/plugins/udp/udp-server-physical-layer.ts#L383)
 
 Close the UDP socket and destroy all peer pipelines.
 
@@ -633,7 +633,7 @@ v0.3.0
 
 > **open**(`options`, `cb?`): `void`
 
-Defined in: [src/plugins/udp/udp-server-physical-layer.ts:227](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/plugins/udp/udp-server-physical-layer.ts#L227)
+Defined in: [src/plugins/udp/udp-server-physical-layer.ts:227](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/plugins/udp/udp-server-physical-layer.ts#L227)
 
 Bind the UDP socket and start accepting datagrams from remote peers.
 

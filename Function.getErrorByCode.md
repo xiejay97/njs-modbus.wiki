@@ -2,7 +2,7 @@
 
 > **getErrorByCode**(`code`): [`ModbusError`](Class.ModbusError)
 
-Defined in: [src/error-code.ts:98](https://github.com/xiejay97/njs-modbus/blob/fd690b15583607b0bc3588d7abcf9b505b2707ee/src/error-code.ts#L98)
+Defined in: [src/error-code.ts:98](https://github.com/xiejay97/njs-modbus/blob/6d729a38ee5a9d9f795cdb1601b47a956bb69473/src/error-code.ts#L98)
 
 Construct a [ModbusError](Class.ModbusError) from a wire-level exception code.
 

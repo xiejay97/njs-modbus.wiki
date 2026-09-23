@@ -1,4 +1,4 @@
-# njs-modbus v5.0.0
+# njs-modbus v5.0.1
 
 ## Enumerations
 
